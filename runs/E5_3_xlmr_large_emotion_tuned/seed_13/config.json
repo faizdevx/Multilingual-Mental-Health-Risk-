@@ -1,0 +1,85 @@
+{
+  "name": "E5_3_xlmr_large_emotion_tuned",
+  "plan_id": "E5.3",
+  "description": "Stage 2, pre-registered test: XLM-R large at the encoder LR chosen on validation in E5.1 (filled in by scripts/e5_tune.py; null until then). Equal budget for both encoders: up to 8 epochs with early stopping (patience 2) on validation emotion macro-F1, fp16 autocast, batch 16, same head and head LR, three encoder LRs each. Added because every E4.1 and E4.4 run peaked at its last (third) epoch.",
+  "model_name": "FacebookAI/xlm-roberta-large",
+  "tasks": [
+    "emotion"
+  ],
+  "seeds": [
+    13,
+    21,
+    42
+  ],
+  "evaluate_test": true,
+  "train": {
+    "epochs": 8,
+    "batch_size": 16,
+    "encoder_lr": 2e-05,
+    "head_lr": 0.0005,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "patience": 2,
+    "amp": true
+  },
+  "save_checkpoint": false,
+  "selection": {
+    "grid": "E5_1_xlmr_large_emotion_grid",
+    "rule": "max seed-13 validation emotion macro-F1; ties to the lower LR",
+    "candidates": [
+      {
+        "run": "E5_1_xlmr_large_emotion_grid__encoder_lr7e-06",
+        "encoder_lr": 7e-06,
+        "val_macro_f1": 0.8092004051353645,
+        "best_epoch": 4,
+        "epochs_run": 6
+      },
+      {
+        "run": "E5_1_xlmr_large_emotion_grid__encoder_lr1e-05",
+        "encoder_lr": 1e-05,
+        "val_macro_f1": 0.8030580781959366,
+        "best_epoch": 4,
+        "epochs_run": 6
+      },
+      {
+        "run": "E5_1_xlmr_large_emotion_grid__encoder_lr2e-05",
+        "encoder_lr": 2e-05,
+        "val_macro_f1": 0.8109445626855623,
+        "best_epoch": 8,
+        "epochs_run": 8
+      }
+    ],
+    "chosen_encoder_lr": 2e-05
+  },
+  "seed": 13,
+  "limit": null,
+  "resolved_train_config": {
+    "kind": "transformer",
+    "epochs": 8,
+    "batch_size": 16,
+    "lr": 0.002,
+    "encoder_lr": 2e-05,
+    "head_lr": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "grad_clip": 1.0,
+    "patience": 2,
+    "seed": 13,
+    "loss_weights": {
+      "emotion": 1.0
+    },
+    "max_len": {
+      "sentiment": 64,
+      "emotion": 64,
+      "risk": 128
+    },
+    "device": "cuda",
+    "smoke": false,
+    "truncation": {},
+    "head_tokens": 64,
+    "amp": true,
+    "deterministic": false,
+    "save_checkpoint": false,
+    "resume_every_s": 600
+  }
+}
