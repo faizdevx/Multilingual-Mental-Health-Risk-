@@ -1,0 +1,76 @@
+{
+ "labels": {
+  "sentiment": [
+   "negative",
+   "neutral",
+   "positive"
+  ],
+  "emotion": [
+   "anger",
+   "disgust",
+   "fear",
+   "joy",
+   "sadness",
+   "surprise"
+  ],
+  "risk": [
+   "non_stress",
+   "stress"
+  ]
+ },
+ "calibration": {
+  "baseline": {
+   "temperature": {
+    "sentiment": 0.9075473961061218,
+    "emotion": 1.0783978612260885,
+    "risk": 1.3713474063477948
+   },
+   "emotion_thresholds": [
+    0.5500000000000002,
+    0.5500000000000002,
+    0.40000000000000013,
+    0.30000000000000004,
+    0.30000000000000004,
+    0.3500000000000001
+   ],
+   "fit_on": "validation split only"
+  },
+  "bilstm": {
+   "temperature": {
+    "sentiment": 2.4731030293635157,
+    "emotion": 0.9283105139752418,
+    "risk": 1.756829652222207
+   },
+   "emotion_thresholds": [
+    0.3500000000000001,
+    0.45000000000000007,
+    0.3500000000000001,
+    0.3500000000000001,
+    0.40000000000000013,
+    0.45000000000000007
+   ],
+   "fit_on": "validation split only"
+  },
+  "transformer": {
+   "temperature": {
+    "sentiment": 1.2056650416801238,
+    "emotion": 0.8859098896292567,
+    "risk": 1.5376285877466185
+   },
+   "emotion_thresholds": [
+    0.5000000000000001,
+    0.5500000000000002,
+    0.5000000000000001,
+    0.20000000000000004,
+    0.40000000000000013,
+    0.5000000000000001
+   ],
+   "fit_on": "validation split only"
+  }
+ },
+ "max_len": {
+  "sentiment": 64,
+  "emotion": 64,
+  "risk": 128
+ }
+}

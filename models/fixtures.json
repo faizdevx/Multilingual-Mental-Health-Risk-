@@ -1,0 +1,714 @@
+[
+ {
+  "text": "Yaar kuch bhi karne ka mann nahi karta",
+  "baseline": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.9994,
+   "sentiment_probabilities": {
+    "negative": 0.7247,
+    "neutral": 0.1394,
+    "positive": 0.1358
+   },
+   "emotion_probabilities": {
+    "anger": 0.0856,
+    "disgust": 0.0553,
+    "fear": 0.4082,
+    "joy": 0.3087,
+    "sadness": 0.1443,
+    "surprise": 0.4713
+   },
+   "emotions_detected": [
+    {
+     "label": "surprise",
+     "probability": 0.4713
+    },
+    {
+     "label": "fear",
+     "probability": 0.4082
+    },
+    {
+     "label": "joy",
+     "probability": 0.3087
+    }
+   ],
+   "risk_probability": 0.077
+  },
+  "bilstm": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.9994,
+   "sentiment_probabilities": {
+    "negative": 0.4959,
+    "neutral": 0.2456,
+    "positive": 0.2585
+   },
+   "emotion_probabilities": {
+    "anger": 0.565,
+    "disgust": 0.1776,
+    "fear": 0.4027,
+    "joy": 0.2879,
+    "sadness": 0.5355,
+    "surprise": 0.6105
+   },
+   "emotions_detected": [
+    {
+     "label": "surprise",
+     "probability": 0.6105
+    },
+    {
+     "label": "anger",
+     "probability": 0.565
+    },
+    {
+     "label": "sadness",
+     "probability": 0.5355
+    },
+    {
+     "label": "fear",
+     "probability": 0.4027
+    }
+   ],
+   "risk_probability": 0.5068
+  },
+  "transformer": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.9994,
+   "sentiment_probabilities": {
+    "negative": 0.6347,
+    "neutral": 0.1973,
+    "positive": 0.1681
+   },
+   "emotion_probabilities": {
+    "anger": 0.5511,
+    "disgust": 0.4422,
+    "fear": 0.3836,
+    "joy": 0.0402,
+    "sadness": 0.4381,
+    "surprise": 0.0867
+   },
+   "emotions_detected": [
+    {
+     "label": "anger",
+     "probability": 0.5511
+    },
+    {
+     "label": "sadness",
+     "probability": 0.4381
+    }
+   ],
+   "risk_probability": 0.7138
+  }
+ },
+ {
+  "text": "Aaj bahut tension hai, exam ka pressure aur neend bhi nahi aa rahi",
+  "baseline": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.9961,
+   "sentiment_probabilities": {
+    "negative": 0.6337,
+    "neutral": 0.18,
+    "positive": 0.1863
+   },
+   "emotion_probabilities": {
+    "anger": 0.36,
+    "disgust": 0.0552,
+    "fear": 0.2157,
+    "joy": 0.3839,
+    "sadness": 0.1448,
+    "surprise": 0.5347
+   },
+   "emotions_detected": [
+    {
+     "label": "surprise",
+     "probability": 0.5347
+    },
+    {
+     "label": "joy",
+     "probability": 0.3839
+    }
+   ],
+   "risk_probability": 0.1796
+  },
+  "bilstm": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.9961,
+   "sentiment_probabilities": {
+    "negative": 0.4761,
+    "neutral": 0.3365,
+    "positive": 0.1873
+   },
+   "emotion_probabilities": {
+    "anger": 0.4177,
+    "disgust": 0.2265,
+    "fear": 0.6729,
+    "joy": 0.188,
+    "sadness": 0.5655,
+    "surprise": 0.7504
+   },
+   "emotions_detected": [
+    {
+     "label": "surprise",
+     "probability": 0.7504
+    },
+    {
+     "label": "fear",
+     "probability": 0.6729
+    },
+    {
+     "label": "sadness",
+     "probability": 0.5655
+    },
+    {
+     "label": "anger",
+     "probability": 0.4177
+    }
+   ],
+   "risk_probability": 0.5864
+  },
+  "transformer": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.9961,
+   "sentiment_probabilities": {
+    "negative": 0.6874,
+    "neutral": 0.1708,
+    "positive": 0.1417
+   },
+   "emotion_probabilities": {
+    "anger": 0.3438,
+    "disgust": 0.441,
+    "fear": 0.6534,
+    "joy": 0.0203,
+    "sadness": 0.5558,
+    "surprise": 0.0757
+   },
+   "emotions_detected": [
+    {
+     "label": "fear",
+     "probability": 0.6534
+    },
+    {
+     "label": "sadness",
+     "probability": 0.5558
+    }
+   ],
+   "risk_probability": 0.785
+  }
+ },
+ {
+  "text": "मैं आज बहुत खुश हूँ",
+  "baseline": {
+   "language_tag": "hi-Deva",
+   "language_confidence": 0.665,
+   "sentiment_probabilities": {
+    "negative": 0.3086,
+    "neutral": 0.3681,
+    "positive": 0.3233
+   },
+   "emotion_probabilities": {
+    "anger": 0.0082,
+    "disgust": 0.0068,
+    "fear": 0.0223,
+    "joy": 0.9984,
+    "sadness": 0.0093,
+    "surprise": 0.0208
+   },
+   "emotions_detected": [
+    {
+     "label": "joy",
+     "probability": 0.9984
+    }
+   ],
+   "risk_probability": 0.0951
+  },
+  "bilstm": {
+   "language_tag": "hi-Deva",
+   "language_confidence": 0.665,
+   "sentiment_probabilities": {
+    "negative": 0.0573,
+    "neutral": 0.1155,
+    "positive": 0.8272
+   },
+   "emotion_probabilities": {
+    "anger": 0.0004,
+    "disgust": 0.0014,
+    "fear": 0.0026,
+    "joy": 0.996,
+    "sadness": 0.0225,
+    "surprise": 0.0021
+   },
+   "emotions_detected": [
+    {
+     "label": "joy",
+     "probability": 0.996
+    }
+   ],
+   "risk_probability": 0.0178
+  },
+  "transformer": {
+   "language_tag": "hi-Deva",
+   "language_confidence": 0.665,
+   "sentiment_probabilities": {
+    "negative": 0.0706,
+    "neutral": 0.193,
+    "positive": 0.7364
+   },
+   "emotion_probabilities": {
+    "anger": 0.0137,
+    "disgust": 0.0088,
+    "fear": 0.0194,
+    "joy": 0.9058,
+    "sadness": 0.0281,
+    "surprise": 0.2037
+   },
+   "emotions_detected": [
+    {
+     "label": "joy",
+     "probability": 0.9058
+    }
+   ],
+   "risk_probability": 0.1547
+  }
+ },
+ {
+  "text": "I can't stop worrying about everything and I feel completely alone.",
+  "baseline": {
+   "language_tag": "en-Latn",
+   "language_confidence": 0.9934,
+   "sentiment_probabilities": {
+    "negative": 0.4742,
+    "neutral": 0.2417,
+    "positive": 0.2841
+   },
+   "emotion_probabilities": {
+    "anger": 0.2332,
+    "disgust": 0.0552,
+    "fear": 0.9269,
+    "joy": 0.4088,
+    "sadness": 0.9569,
+    "surprise": 0.4791
+   },
+   "emotions_detected": [
+    {
+     "label": "sadness",
+     "probability": 0.9569
+    },
+    {
+     "label": "fear",
+     "probability": 0.9269
+    },
+    {
+     "label": "surprise",
+     "probability": 0.4791
+    },
+    {
+     "label": "joy",
+     "probability": 0.4088
+    }
+   ],
+   "risk_probability": 0.9308
+  },
+  "bilstm": {
+   "language_tag": "en-Latn",
+   "language_confidence": 0.9934,
+   "sentiment_probabilities": {
+    "negative": 0.6788,
+    "neutral": 0.211,
+    "positive": 0.1102
+   },
+   "emotion_probabilities": {
+    "anger": 0.2474,
+    "disgust": 0.087,
+    "fear": 0.8741,
+    "joy": 0.0601,
+    "sadness": 0.8036,
+    "surprise": 0.2115
+   },
+   "emotions_detected": [
+    {
+     "label": "fear",
+     "probability": 0.8741
+    },
+    {
+     "label": "sadness",
+     "probability": 0.8036
+    }
+   ],
+   "risk_probability": 0.8779
+  },
+  "transformer": {
+   "language_tag": "en-Latn",
+   "language_confidence": 0.9934,
+   "sentiment_probabilities": {
+    "negative": 0.5723,
+    "neutral": 0.2332,
+    "positive": 0.1945
+   },
+   "emotion_probabilities": {
+    "anger": 0.1832,
+    "disgust": 0.4528,
+    "fear": 0.8361,
+    "joy": 0.0597,
+    "sadness": 0.6619,
+    "surprise": 0.1738
+   },
+   "emotions_detected": [
+    {
+     "label": "fear",
+     "probability": 0.8361
+    },
+    {
+     "label": "sadness",
+     "probability": 0.6619
+    }
+   ],
+   "risk_probability": 0.7557
+  }
+ },
+ {
+  "text": "Finally got the job offer, best day ever!",
+  "baseline": {
+   "language_tag": "en-Latn",
+   "language_confidence": 0.9833,
+   "sentiment_probabilities": {
+    "negative": 0.1206,
+    "neutral": 0.1417,
+    "positive": 0.7378
+   },
+   "emotion_probabilities": {
+    "anger": 0.4436,
+    "disgust": 0.0517,
+    "fear": 0.5166,
+    "joy": 0.853,
+    "sadness": 0.1381,
+    "surprise": 0.3041
+   },
+   "emotions_detected": [
+    {
+     "label": "joy",
+     "probability": 0.853
+    },
+    {
+     "label": "fear",
+     "probability": 0.5166
+    }
+   ],
+   "risk_probability": 0.0625
+  },
+  "bilstm": {
+   "language_tag": "en-Latn",
+   "language_confidence": 0.9833,
+   "sentiment_probabilities": {
+    "negative": 0.1318,
+    "neutral": 0.1892,
+    "positive": 0.679
+   },
+   "emotion_probabilities": {
+    "anger": 0.0926,
+    "disgust": 0.041,
+    "fear": 0.0534,
+    "joy": 0.8855,
+    "sadness": 0.0563,
+    "surprise": 0.6562
+   },
+   "emotions_detected": [
+    {
+     "label": "joy",
+     "probability": 0.8855
+    },
+    {
+     "label": "surprise",
+     "probability": 0.6562
+    }
+   ],
+   "risk_probability": 0.0945
+  },
+  "transformer": {
+   "language_tag": "en-Latn",
+   "language_confidence": 0.9833,
+   "sentiment_probabilities": {
+    "negative": 0.056,
+    "neutral": 0.2284,
+    "positive": 0.7156
+   },
+   "emotion_probabilities": {
+    "anger": 0.0191,
+    "disgust": 0.0182,
+    "fear": 0.0471,
+    "joy": 0.9584,
+    "sadness": 0.039,
+    "surprise": 0.5377
+   },
+   "emotions_detected": [
+    {
+     "label": "joy",
+     "probability": 0.9584
+    },
+    {
+     "label": "surprise",
+     "probability": 0.5377
+    }
+   ],
+   "risk_probability": 0.1095
+  }
+ },
+ {
+  "text": "Mujhe bahut gussa aa raha hai, koi meri baat nahi sunta 😡",
+  "baseline": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.999,
+   "sentiment_probabilities": {
+    "negative": 0.5554,
+    "neutral": 0.2216,
+    "positive": 0.223
+   },
+   "emotion_probabilities": {
+    "anger": 0.1502,
+    "disgust": 0.0552,
+    "fear": 0.4893,
+    "joy": 0.2857,
+    "sadness": 0.2086,
+    "surprise": 0.3834
+   },
+   "emotions_detected": [
+    {
+     "label": "fear",
+     "probability": 0.4893
+    },
+    {
+     "label": "surprise",
+     "probability": 0.3834
+    }
+   ],
+   "risk_probability": 0.1039
+  },
+  "bilstm": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.999,
+   "sentiment_probabilities": {
+    "negative": 0.6304,
+    "neutral": 0.1595,
+    "positive": 0.2101
+   },
+   "emotion_probabilities": {
+    "anger": 0.7204,
+    "disgust": 0.0801,
+    "fear": 0.395,
+    "joy": 0.1753,
+    "sadness": 0.6564,
+    "surprise": 0.5614
+   },
+   "emotions_detected": [
+    {
+     "label": "anger",
+     "probability": 0.7204
+    },
+    {
+     "label": "sadness",
+     "probability": 0.6564
+    },
+    {
+     "label": "surprise",
+     "probability": 0.5614
+    },
+    {
+     "label": "fear",
+     "probability": 0.395
+    }
+   ],
+   "risk_probability": 0.6178
+  },
+  "transformer": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.999,
+   "sentiment_probabilities": {
+    "negative": 0.6924,
+    "neutral": 0.1557,
+    "positive": 0.1518
+   },
+   "emotion_probabilities": {
+    "anger": 0.321,
+    "disgust": 0.371,
+    "fear": 0.5298,
+    "joy": 0.0161,
+    "sadness": 0.5235,
+    "surprise": 0.0405
+   },
+   "emotions_detected": [
+    {
+     "label": "fear",
+     "probability": 0.5298
+    },
+    {
+     "label": "sadness",
+     "probability": 0.5235
+    }
+   ],
+   "risk_probability": 0.8119
+  }
+ },
+ {
+  "text": "मुझे डर लग रहा है कि कल क्या होगा",
+  "baseline": {
+   "language_tag": "hi-Deva",
+   "language_confidence": 0.7316,
+   "sentiment_probabilities": {
+    "negative": 0.3086,
+    "neutral": 0.3681,
+    "positive": 0.3233
+   },
+   "emotion_probabilities": {
+    "anger": 0.0013,
+    "disgust": 0.0044,
+    "fear": 0.9997,
+    "joy": 0.0046,
+    "sadness": 0.0015,
+    "surprise": 0.0407
+   },
+   "emotions_detected": [
+    {
+     "label": "fear",
+     "probability": 0.9997
+    }
+   ],
+   "risk_probability": 0.0951
+  },
+  "bilstm": {
+   "language_tag": "hi-Deva",
+   "language_confidence": 0.7316,
+   "sentiment_probabilities": {
+    "negative": 0.7022,
+    "neutral": 0.2825,
+    "positive": 0.0154
+   },
+   "emotion_probabilities": {
+    "anger": 0.0002,
+    "disgust": 0.0002,
+    "fear": 0.9969,
+    "joy": 0.0008,
+    "sadness": 0.0343,
+    "surprise": 0.002
+   },
+   "emotions_detected": [
+    {
+     "label": "fear",
+     "probability": 0.9969
+    }
+   ],
+   "risk_probability": 0.9406
+  },
+  "transformer": {
+   "language_tag": "hi-Deva",
+   "language_confidence": 0.7316,
+   "sentiment_probabilities": {
+    "negative": 0.4945,
+    "neutral": 0.273,
+    "positive": 0.2325
+   },
+   "emotion_probabilities": {
+    "anger": 0.0962,
+    "disgust": 0.2851,
+    "fear": 0.7716,
+    "joy": 0.0786,
+    "sadness": 0.5162,
+    "surprise": 0.1651
+   },
+   "emotions_detected": [
+    {
+     "label": "fear",
+     "probability": 0.7716
+    },
+    {
+     "label": "sadness",
+     "probability": 0.5162
+    }
+   ],
+   "risk_probability": 0.6729
+  }
+ },
+ {
+  "text": "Email me at test@example.com or visit https://x.com — thanks!!",
+  "baseline": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.6439,
+   "sentiment_probabilities": {
+    "negative": 0.1441,
+    "neutral": 0.4012,
+    "positive": 0.4547
+   },
+   "emotion_probabilities": {
+    "anger": 0.1715,
+    "disgust": 0.0534,
+    "fear": 0.3653,
+    "joy": 0.3637,
+    "sadness": 0.0944,
+    "surprise": 0.4889
+   },
+   "emotions_detected": [
+    {
+     "label": "surprise",
+     "probability": 0.4889
+    },
+    {
+     "label": "joy",
+     "probability": 0.3637
+    }
+   ],
+   "risk_probability": 0.0703
+  },
+  "bilstm": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.6439,
+   "sentiment_probabilities": {
+    "negative": 0.1282,
+    "neutral": 0.3097,
+    "positive": 0.5621
+   },
+   "emotion_probabilities": {
+    "anger": 0.0566,
+    "disgust": 0.045,
+    "fear": 0.1301,
+    "joy": 0.8843,
+    "sadness": 0.0361,
+    "surprise": 0.8548
+   },
+   "emotions_detected": [
+    {
+     "label": "joy",
+     "probability": 0.8843
+    },
+    {
+     "label": "surprise",
+     "probability": 0.8548
+    }
+   ],
+   "risk_probability": 0.0368
+  },
+  "transformer": {
+   "language_tag": "hi-Latn",
+   "language_confidence": 0.6439,
+   "sentiment_probabilities": {
+    "negative": 0.0811,
+    "neutral": 0.3459,
+    "positive": 0.573
+   },
+   "emotion_probabilities": {
+    "anger": 0.0318,
+    "disgust": 0.0397,
+    "fear": 0.117,
+    "joy": 0.9276,
+    "sadness": 0.0608,
+    "surprise": 0.662
+   },
+   "emotions_detected": [
+    {
+     "label": "joy",
+     "probability": 0.9276
+    },
+    {
+     "label": "surprise",
+     "probability": 0.662
+    }
+   ],
+   "risk_probability": 0.1142
+  }
+ }
+]

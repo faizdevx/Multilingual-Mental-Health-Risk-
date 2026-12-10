@@ -1,0 +1,38 @@
+{
+ "bilstm/sentiment": {
+  "n": 2213,
+  "f1_original": 0.4749,
+  "f1_export": 0.4749,
+  "prediction_agreement": 1.0
+ },
+ "bilstm/emotion": {
+  "n": 3769,
+  "f1_original": 0.5231,
+  "f1_export": 0.5231,
+  "prediction_agreement": 0.9997
+ },
+ "bilstm/risk": {
+  "n": 715,
+  "f1_original": 0.7437,
+  "f1_export": 0.7437,
+  "prediction_agreement": 1.0
+ },
+ "transformer/sentiment": {
+  "n": 2213,
+  "f1_original": 0.5591,
+  "f1_export": 0.5612,
+  "prediction_agreement": 0.9873
+ },
+ "transformer/emotion": {
+  "n": 3769,
+  "f1_original": 0.5951,
+  "f1_export": 0.5943,
+  "prediction_agreement": 0.9533
+ },
+ "transformer/risk": {
+  "n": 715,
+  "f1_original": 0.726,
+  "f1_export": 0.723,
+  "prediction_agreement": 0.9944
+ }
+}
