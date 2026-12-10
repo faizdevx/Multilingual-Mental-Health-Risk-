@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multilingual Mental-Health Analyzer · Live demo</title>
+<meta name="description" content="Sentiment, emotion and stress-language detection for English, Hindi and Hinglish. All three trained models run in your browser.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <span class="tag">KIET Major Project · NLP research demo</span>
+  <h1>Multilingual Mental-Health Risk &amp; Sentiment Analyzer</h1>
+  <p class="sub">Type a sentence in English, Hindi (Devanagari) or Hinglish. Three trained models return sentiment, emotion and a stress-language signal. They run entirely inside your browser, so your text never leaves this page.</p>
+  <div class="btns">
+   <a class="btn main" href="#demo">Try it</a>
+   <a class="btn" href="paper.pdf">Research paper (PDF)</a>
+   <a class="btn" href="slides.pdf">Slides (PDF)</a>
+   <a class="btn" href="https://github.com/faizdevx/Multilingual-Mental-Health-Risk-">Source code</a>
+  </div>
+  <div class="team">Faisal Arif Ansari · Paras Tiwari · Prateek Shukla · Lakshya Misra</div>
+ </div>
+</header>
+
+<section id="demo">
+ <div class="wrap">
+  <div class="notice"><b>Not a diagnostic tool.</b> This is an NLP research and screening system. It is not a medical diagnostic tool and should not be used to make clinical decisions.</div>
+  <h2>Analyze text</h2>
+  <div class="models">
+   <span>Models:</span>
+   <span>MuRIL transformer <i class="pill wait" data-status="transformer">loading…</i></span>
+   <span>BiLSTM <i class="pill wait" data-status="bilstm">loading…</i></span>
+   <span>TF-IDF + LogReg <i class="pill wait" data-status="baseline">loading…</i></span>
+  </div>
+  <div class="panel">
+   <textarea id="text" rows="4" maxlength="5000" placeholder="Type or paste text (English, Hindi, or Romanized Hindi)…"></textarea>
+   <div class="row">
+    <label>Model
+     <select id="model">
+      <option value="all">Compare all three</option>
+      <option value="transformer">MuRIL transformer</option>
+      <option value="bilstm">BiLSTM</option>
+      <option value="baseline">TF-IDF + LogReg</option>
+     </select>
+    </label>
+    <button id="go" disabled>Loading models…</button>
+    <span class="tiny">Ctrl + Enter to run</span>
+   </div>
+   <div class="try"><span class="tiny">Samples:</span>
+    <span class="chip">Yaar kuch bhi karne ka mann nahi karta</span>
+    <span class="chip">Aaj bahut tension hai, exam ka pressure aur neend bhi nahi aa rahi</span>
+    <span class="chip">मैं आज बहुत खुश हूँ</span>
+    <span class="chip">मुझे डर लग रहा है कि कल क्या होगा</span>
+    <span class="chip">I can't stop worrying about everything and I feel completely alone.</span>
+    <span class="chip">Finally got the job offer, best day ever!</span>
+   </div>
+  </div>
+  <p class="tiny">The first visit downloads about 250 MB of model weights (MuRIL is 230 MB); your browser keeps them, so later visits start in seconds. The two small models are ready almost immediately.</p>
+  <div id="out"></div>
+ </div>
+</section>
+
+<section id="batch">
+ <div class="wrap">
+  <h2>Batch</h2>
+  <p class="lead">One text per line (up to 200). Results can be downloaded as CSV.</p>
+  <div class="panel">
+   <textarea id="btext" rows="5" placeholder="One text per line…"></textarea>
+   <div class="row">
+    <label>Model
+     <select id="bmodel">
+      <option value="transformer">MuRIL transformer</option>
+      <option value="bilstm">BiLSTM</option>
+      <option value="baseline">TF-IDF + LogReg</option>
+     </select>
+    </label>
+    <button id="bgo">Run batch</button>
+    <a id="bdl" download="analyzer_results.csv" hidden>Download CSV</a>
+   </div>
+  </div>
+  <div id="bout"></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid">
+   <div class="card"><h3>Language &amp; script</h3><p>Unicode script detection, then a character n-gram classifier separates English from Romanized Hindi (Hinglish).</p></div>
+   <div class="card"><h3>Sentiment</h3><p>Negative / neutral / positive. Trained on English and Romanized-Hindi tweets plus Hinglish YouTube comments.</p></div>
+   <div class="card"><h3>Emotion</h3><p>Six labels (anger, disgust, fear, joy, sadness, surprise), several can apply at once. BRIGHTER / SemEval-2025, English and Hindi. The dark tick on each bar is that label's decision threshold.</p></div>
+   <div class="card"><h3>Stress-language signal</h3><p>Stress vs non-stress, trained on Dreaddit (English Reddit). Validated on English only.</p></div>
+  </div>
+  <p class="tiny">One shared encoder (BiLSTM or MuRIL) feeds three task heads. Probabilities are temperature-scaled, and emotion thresholds are tuned, on the validation split only.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Models in this demo</h2>
+  <p class="lead">Macro-F1 of the exact weights served on this page, on the held-out test splits.</p>
+  <div class="tbl"><table>
+   <tr><th>Model</th><th>Parameters</th><th>Sentiment</th><th>Emotion</th><th>Stress</th></tr>
+   <tr><td>TF-IDF + Logistic Regression</td><td class="n">1.2M</td><td class="n">0.489</td><td class="n"><b>0.612</b></td><td class="n">0.740</td></tr>
+   <tr><td>Multi-task BiLSTM</td><td class="n">3.2M</td><td class="n">0.475</td><td class="n">0.523</td><td class="n"><b>0.744</b></td></tr>
+   <tr><td>Multi-task MuRIL transformer</td><td class="n">238M</td><td class="n"><b>0.559</b></td><td class="n">0.595</td><td class="n">0.726</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+   <tr><th>By language</th><th>Sentiment · English</th><th>Sentiment · Hinglish</th><th>Emotion · English</th><th>Emotion · Hindi</th></tr>
+   <tr><td>TF-IDF + LogReg</td><td class="n">0.509</td><td class="n">0.478</td><td class="n">0.525</td><td class="n"><b>0.715</b></td></tr>
+   <tr><td>BiLSTM</td><td class="n">0.507</td><td class="n">0.455</td><td class="n">0.507</td><td class="n">0.528</td></tr>
+   <tr><td>MuRIL transformer</td><td class="n"><b>0.660</b></td><td class="n"><b>0.492</b></td><td class="n"><b>0.589</b></td><td class="n">0.587</td></tr>
+  </table></div>
+  <p class="tiny">These are single training runs. The browser copy of MuRIL stores its weights as 8-bit integers (230 MB instead of 905 MB); on the full test sets it gives the same prediction as the original model for the large majority of texts. The larger multi-seed experiments below are in the paper and are not part of this demo.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Research results (paper)</h2>
+  <p class="lead">For the paper we trained larger encoders with 3 seeds each on frozen splits and compared them with paired bootstrap confidence intervals. Emotion macro-F1 on the test split, mean of 3 seeds:</p>
+  <div class="tbl"><table>
+   <tr><th>Encoder</th><th>Learning rate</th><th>All</th><th>English</th><th>Hindi</th></tr>
+   <tr><td>IndicBERT v2</td><td>3e-5</td><td class="n">0.744</td><td class="n">0.676</td><td class="n">0.878</td></tr>
+   <tr><td>XLM-R large</td><td>1e-5</td><td class="n">0.769</td><td class="n">0.718</td><td class="n">0.879</td></tr>
+   <tr><td>IndicBERT v2, tuned</td><td>5e-5</td><td class="n">0.731</td><td class="n">0.664</td><td class="n">0.858</td></tr>
+   <tr><td><b>XLM-R large, tuned</b></td><td>2e-5</td><td class="n"><b>0.768</b></td><td class="n"><b>0.713</b></td><td class="n"><b>0.878</b></td></tr>
+  </table></div>
+  <p class="tiny">With an equal tuning budget, XLM-R large beats IndicBERT v2 overall (+0.037), in English (+0.049) and in Hindi (+0.020), all with 95% confidence intervals above zero. Full method and tables are in the paper.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Paper and slides</h2>
+  <div class="docs">
+   <object data="paper.pdf" type="application/pdf"><p><a href="paper.pdf">Open the paper</a></p></object>
+   <object data="slides.pdf" type="application/pdf"><p><a href="slides.pdf">Open the slides</a></p></object>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p><b>This tool is an NLP research and screening system. It is not a medical diagnostic tool and should not be used to make clinical decisions.</b> Model probabilities are statistical outputs, not clinical probabilities. No dataset used here has suicide-risk or severity labels, so the tool makes no such prediction.</p>
+  <p>KIET Group of Institutions · Major project</p>
+ </div>
+</footer>
+</body>
+</html>

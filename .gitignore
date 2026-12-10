@@ -32,3 +32,8 @@ runs/**/checkpoint/
 runs/**/resume.pt
 runs/**/resume.tmp
 data/annotation/
+
+# browser demo: generated model files and local-only test data (published to gh-pages / Hugging Face instead)
+web/models/
+web/*.pdf
+web/test/parity_ref.json
