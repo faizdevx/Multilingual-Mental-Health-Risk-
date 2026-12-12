@@ -8,6 +8,7 @@ References come from paper/refs.json (author lists fetched from the ACL Antholog
 strings below.
 
   python paper/build_paper.py            # writes paper/research_paper.html and paper/research_paper.pdf
+  python paper/build_paper.py --short    # four-section version: paper/research_paper_short.*
 """
 import json
 import re
@@ -20,6 +21,8 @@ from jinja2 import Environment, FileSystemLoader
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 R = ROOT / "reports"
+SHORT = "--short" in sys.argv  # four-section version
+SRC, OUT = ("paper_short.html.j2", "research_paper_short") if SHORT else ("paper.html.j2", "research_paper")
 
 summary = pd.read_csv(R / "results/summary.csv")
 comps = json.loads((R / "results/comparisons.json").read_text())
@@ -222,7 +225,7 @@ def render(prev):
     env = Environment(loader=FileSystemLoader(str(HERE)), autoescape=False)
     env.globals.update(dnum=dnum, m=m, ms=ms, dlt=dlt, ci=ci, dci=dci, sig=sig, covf=covf, fth=fth, f2=f2, orig=orig, boot=boot, errb=errb, lid=lid,
                        overlap=overlap, probe=probe, cite=reg.cite, tab_def=reg.tab_def, fig_def=reg.fig_def, tref=reg.tref, fref=reg.fref, sel=sel, faith=faith, summary=summary)
-    html = env.get_template("paper.html.j2").render(refs_html=lambda: "".join(f'<li>{fmt_ref(k)}</li>' for k in reg.cites))
+    html = env.get_template(SRC).render(refs_html=lambda: "".join(f'<li>{fmt_ref(k)}</li>' for k in reg.cites))
     return html, reg
 
 
@@ -236,7 +239,7 @@ if __name__ == "__main__":
     text = re.sub(r"<[^>]+>", " ", body)
     bad = [c for c in ("—", "–") if c in text]
     assert not bad, f"dash characters found: {bad}"
-    (HERE / "research_paper.html").write_text(html, encoding="utf-8")
+    (HERE / f"{OUT}.html").write_text(html, encoding="utf-8")
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
@@ -246,8 +249,8 @@ if __name__ == "__main__":
         else:  # e.g. Windows: use the installed Edge, no browser download needed
             b = p.chromium.launch(channel="msedge")
         pg = b.new_page()
-        pg.goto((HERE / "research_paper.html").as_uri())
+        pg.goto((HERE / f"{OUT}.html").as_uri())
         pg.wait_for_timeout(500)
-        pg.pdf(path=str(HERE / "research_paper.pdf"), format="Letter", print_background=True, prefer_css_page_size=True)
+        pg.pdf(path=str(HERE / f"{OUT}.pdf"), format="Letter", print_background=True, prefer_css_page_size=True)
         b.close()
     print("cited", len(r2.cites), "references; tables", len(r2.tabs), "; figures", len(r2.figs))

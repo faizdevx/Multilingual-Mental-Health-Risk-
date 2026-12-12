@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Closing the Romanized-Hindi Gap in Affect and Stress-Language Classification</title>
+<style>
+@page { size: 8.5in 11in; margin: 0.75in 0.62in 0.9in 0.62in; }
+html { font-family: "Liberation Serif", "Times New Roman", Times, serif; font-size: 10pt; color: #000; }
+body { margin: 0; }
+.title { text-align: center; font-size: 22pt; line-height: 1.12; font-weight: normal; margin: 0 0 10pt 0; }
+.authors { text-align: center; font-size: 11pt; margin-bottom: 2pt; }
+.affil { text-align: center; font-size: 9pt; font-style: italic; margin-bottom: 14pt; }
+.head { column-span: all; }
+.paper { column-count: 2; column-gap: 0.25in; text-align: justify; hyphens: auto; line-height: 1.17; }
+.abstract { font-size: 9pt; font-weight: bold; margin-bottom: 6pt; }
+.abstract i { font-weight: bold; }
+.keywords { font-size: 9pt; font-weight: bold; font-style: italic; margin-bottom: 6pt; }
+h2 { font-size: 10pt; font-weight: normal; text-align: center; text-transform: uppercase; font-variant: small-caps; text-transform: none; margin: 9pt 0 4pt 0; letter-spacing: 0.02em; break-after: avoid; }
+h3 { font-size: 10pt; font-weight: normal; font-style: italic; text-align: left; margin: 6pt 0 2pt 0; break-after: avoid; }
+p { margin: 0 0 4pt 0; text-indent: 0.2in; }
+p.ni { text-indent: 0; }
+.fn { font-size: 8pt; text-indent: 0; line-height: 1.12; }
+table { border-collapse: collapse; width: 100%; font-size: 7.4pt; line-height: 1.12; margin: 0 0 2pt 0; }
+th, td { padding: 1.2pt 2pt; text-align: center; vertical-align: top; }
+th { border-top: 0.8pt solid #000; border-bottom: 0.5pt solid #000; font-weight: bold; }
+td.l, th.l { text-align: left; }
+td { white-space: nowrap; }
+tr.last td { border-bottom: 0.8pt solid #000; }
+tr.sep td { border-top: 0.4pt solid #888; }
+.tcap { font-size: 7.6pt; text-align: center; text-transform: uppercase; font-variant: small-caps; text-transform: none; margin: 6pt 0 2pt 0; text-indent: 0; break-after: avoid; }
+.tnote { font-size: 7.2pt; text-indent: 0; text-align: justify; margin-bottom: 5pt; }
+.tbl, .fig { break-inside: avoid; margin-bottom: 4pt; }
+.fig { text-align: center; }
+.fig img, .fig svg { width: 100%; height: auto; }
+.cap { font-size: 7.6pt; text-align: justify; text-indent: 0; margin-top: 1pt; }
+.eq { display: flex; justify-content: space-between; align-items: center; margin: 3pt 0 4pt 0; text-indent: 0; }
+.eq .e { flex: 1; text-align: center; font-style: italic; }
+.eq .n { width: 0.35in; text-align: right; }
+.refs { font-size: 8pt; text-align: justify; padding-left: 0; margin: 0; list-style: none; counter-reset: r; line-height: 1.12; }
+.refs li { counter-increment: r; padding-left: 0.28in; text-indent: -0.28in; margin-bottom: 1.6pt; }
+.refs li::before { content: "[" counter(r) "]"; display: inline-block; width: 0.28in; text-indent: 0; }
+.dropcap::first-letter { float: left; font-size: 24pt; line-height: 0.8; padding: 2pt 3pt 0 0; }
+sub, sup { line-height: 0; font-size: 70%; }
+</style>
+</head>
+<body>
+
+
+
+
+<div class="head">
+<div class="title">Closing the Romanized-Hindi Gap in Affect and Stress-Language Classification: A Controlled Multi-Seed Study of Pre-training Data and Multi-Task Sharing</div>
+<div class="authors">Faisal Arif Ansari, Paras Tiwari, Prateek Shukla, and Lakshya Misra</div>
+<div class="affil" style="margin-bottom:2pt">KIET Institution of Technology</div>
+<div class="affil">Corresponding author: Faisal Arif Ansari, faisalariflko@gmail.com</div>
+<div class="paper">
+
+<div class="abstract"><i>Abstract</i>&mdash;Many Indian users write Hindi in English letters and mix it with English. Text classifiers for sentiment, emotion, and stress-related language do worse on this text, called Hinglish, than on English. This paper studies what causes the gap and which changes reduce it. We used public datasets for the three tasks (Dreaddit for stress, UMSAB tweets and Hinglish YouTube comments for sentiment, and BRIGHTER for emotion), removed duplicates across the splits, and froze the splits before training. A TF-IDF baseline, a BiLSTM, and the transformers MuRIL, HingRoBERTa, and XLM-R large were then compared under one test protocol, with three random seeds for every transformer and 95% paired bootstrap intervals. HingRoBERTa, which is pre-trained on Hinglish tweets, raised Hinglish sentiment macro-F1 from 0.556 for MuRIL to 0.611 and narrowed the gap to English by 27%. It also beat our reproduction of a 2026 Hinglish method by 0.108 macro-F1. Sharing one encoder across the three tasks improved none of them, and a separate stress model ranked posts better (PR-AUC 0.875 against 0.852). For emotion, XLM-R large reached 0.718 on English and 0.879 on Hindi, above the published baselines in both languages. Sarcasm and neutral sentences remain difficult for the models we probed. The system is a research tool for language signals and does not diagnose any condition.</div>
+<div class="keywords">Keywords&mdash;Hinglish, code-mixed text, sentiment analysis, emotion detection, stress detection, multi-task learning, transformer models.</div>
+
+<h2>I. Introduction</h2>
+<p>People describe their moods, worries, and daily problems on social media, and this text is now widely used to study how emotion and stress are expressed in language. Automatic classifiers make such studies possible at a scale that manual reading cannot reach. A typical system labels the sentiment of a post, the emotions in it, or whether its author is describing stress. Most work of this kind is on English text. In India, many people type Hindi in English letters and mix it with English words, as in "mann nahi lag raha", a common way of saying that one does not feel like doing anything. This form of writing is called Hinglish or Romanized Hindi. It has no fixed spelling, so the Hindi word for "no" may be typed as "nahi", "nahin", or "nai", and a sentence can switch language in the middle. A classifier that works well on English can therefore fail on a post that an Indian reader would understand at once.</p>
+<p>The failure is easy to measure. In our experiments, the same multilingual model reached a macro-F1 of 0.684 on English sentiment and only 0.556 on Hinglish sentiment, although it was trained on both. Such a difference matters when the output is used to study a population, because the posts of Hinglish writers are misread more often than those of English writers. It matters more when the topic is stress, where a missed or false signal can mislead the person reading the report. A fair system for Indian users has to be tested on the language they write in, and its weak points have to be known before it is used.</p>
+<p>Text classification has moved through several kinds of models. Earlier systems counted words and character sequences and passed the counts to a linear classifier, which is fast and still hard to beat on small datasets. Recurrent networks such as the BiLSTM read a sentence in both directions and learn their own word vectors, but they need more labeled data than most Hinglish sets provide. Current classifiers usually start from a pre-trained multilingual encoder that is fine-tuned on labeled examples. Conneau <i>et al.</i> [1] introduced XLM-R, which covers 100 languages. MuRIL [2] is trained only on Indian-language corpora, together with pairs of documents and their translations or transliterations, and IndicBERT v2 [3] is pre-trained for 23 Indic languages and English. Informal spelling is a difficulty for all of them. Roark <i>et al.</i> [4] showed with the Dakshina corpus how much romanized spelling varies. A model that has mostly seen standard spellings must handle many forms of a word that it has rarely met.</p>
+<p>Several researchers have studied code-mixed text directly. The GLUECoS benchmark [5] and the SemEval-2020 shared task on code-mixed tweets [6] were created to measure how well models handle it. Both include Hindi mixed with English, and the shared task asked systems to label each tweet as positive, negative, or neutral. The authors of HingBERT [7] collected 52.93 million Roman-script Hinglish sentences from Twitter and pre-trained several encoders on them, including HingRoBERTa. On the Roman-script sentiment task of GLUECoS they reported F1 scores of 66.43 for HingRoBERTa, 61.57 for XLM-R, and 58.42 for multilingual BERT. Barbieri <i>et al.</i> [8] released UMSAB, a tweet sentiment benchmark in eight languages, along with an encoder pre-trained on tweets. More recently, Garg <i>et al.</i> [9] fine-tuned multilingual BERT on about 24,000 Hinglish tweets and reported a weighted F1 of 0.67 on their own split, without releasing the trained weights. Each of these studies uses its own data and its own split, so their scores cannot be compared directly.</p>
+<p>Work on stress and emotion has followed a separate path. Turcan and McKeown [10] released Dreaddit, a set of Reddit posts that crowd workers labeled for stress, and reported an F1 of 0.7980 for logistic regression and 0.8065 for fine-tuned BERT. Harrigian <i>et al.</i> [11] found that mental-health classifiers trained on one social media corpus often fail on another, and Benton <i>et al.</i> [12] set out ethical rules for research on this kind of data. For emotion, the BRIGHTER dataset [13] provides multi-label annotations in many languages, including English and Hindi, and was used in SemEval-2025 Task 11 [14]. In that task the indiDataMiner team [15] fine-tuned IndicBERT v2 and reported an F1 of 87.37 for Hindi. In BRIGHTER a text can carry several emotions at once, or none, so the task is harder than choosing one label. Stress is different again, because the label in Dreaddit records whether readers judged a post to express stress. It is not a clinical finding about the writer. We found no labeled stress data for Hinglish, which limits what can be claimed for stress in that language.</p>
+<p>A practical system must also decide whether to train one model for all tasks or a separate model for each. Liu <i>et al.</i> [16] reported gains from sharing one encoder across language-understanding tasks. Pruksachatkun <i>et al.</i> [17] found that the benefit of training on one task before another depends strongly on which tasks are paired, so sharing can also hurt. One reason is that the gradients of different tasks may pull the shared weights in different directions, a problem studied by Yu <i>et al.</i> [18]. A shared model is attractive in practice, since one encoder needs less memory and gives all outputs in a single pass. Sentiment, emotion, and stress also look closely related, and it is tempting to assume that they will help each other. Their public datasets, however, come from different platforms and different annotators, and shared models are rarely compared with single-task models trained under the same settings.</p>
+<p>The way models are evaluated also affects the conclusions. Dodge <i>et al.</i> [19] showed that changing only the random seed can move the score of a fine-tuned transformer by several points, which is as large as many reported improvements, yet results from a single run are still common. The gap between English and Hinglish is often measured on datasets that differ in platform, annotators, and class balance, so the effect of language is mixed with everything else. A pre-trained encoder may also have seen the test sentences during pre-training, which would make its score look better than it should. The same happens when copies of a post appear in both the training and the test data. Social media datasets contain many reposts and near copies, so duplicates have to be removed across the splits before any model is trained.</p>
+<p>A score on a test set does not tell a user when a single prediction can be trusted. Several lines of work address this. Guo <i>et al.</i> [20] proposed temperature scaling to correct overconfident probabilities, Geifman and El-Yaniv [21] studied classifiers that decline to answer when their confidence is low, and Sundararajan <i>et al.</i> [22] introduced Integrated Gradients, which scores the contribution of each input word. Jacovi and Goldberg [23] argued that the faithfulness of such explanations should be evaluated explicitly. We did not find a study that examines these questions for Hinglish under one protocol.</p>
+<p>This paper addresses that problem. We ask what explains the performance gap between English and Hinglish text classification, and which changes reduce it. The data, splits, seeds, and test rules are kept fixed while one factor is changed at a time: the encoder, the sharing of tasks, or the input length. Recent methods are run again on our splits, so every difference can be reported with a confidence interval. The work is guided by four questions: whether pre-training on Hinglish closes part of the gap, whether one shared encoder helps or hurts each task, whether longer inputs help stress detection on long posts, and whether the probabilities and explanations of the models can be trusted. We also searched the pre-training corpus of HingRoBERTa for our test sentences, and we tested whether word-level explanations are as reliable for Hinglish as they are for English. The networks we use are existing ones. The novelty of this work lies in the controlled comparison and in what it shows about Hinglish.</p>
+<p>The study leads to four main findings. Pre-training on Hinglish improves Hinglish sentiment and closes 27% of the gap to English, with no significant change on English. Sharing one encoder across sentiment, emotion, and stress helps none of the three tasks on these datasets. A single-task XLM-R large model passes the published BRIGHTER baselines in both English and Hindi. Word-level explanations are faithful for English stress but weak for Hinglish sentiment. The code, the frozen splits, and the output of every run are released so that the experiments can be repeated.</p>
+<p>We also built a web application around the trained models. It accepts a text in English, Hindi, or Hinglish, hides personal details such as phone numbers and e-mail addresses, detects the language, and shows the sentiment, the emotions, and a stress score with a safety notice. It does not store the submitted text. Because the subject is sensitive, we keep its purpose narrow: the application screens language only, its stress score is not a clinical probability, and it does not diagnose depression, anxiety, or any other condition.</p>
+<p>The remainder of the paper is organized as follows. Section II describes the datasets, preprocessing, models, training, and evaluation protocol. Section III presents the results, including the comparison with recent methods and the limits of the models. Section IV concludes the paper and lists future work.</p>
+
+<h2>II. Methodology</h2>
+<p>Fig. 1 shows the complete workflow, from the public datasets to the final reliability checks.</p>
+<h3>A. Data Collection</h3>
+<p>We did not find one public dataset with all three labels in our languages, so each task has its own source, as listed in Table I. Stress comes from Dreaddit, which has an official train and test split. Sentiment combines the English and "hindi" portions of UMSAB [24] with 3,190 manually labeled Hinglish YouTube comments from 23 videos [25]. Emotion uses the English and Hindi portions of BRIGHTER. Labels from different tasks were never merged.</p>
+<div class="tbl"><div class="tcap">Table I. Datasets after Preprocessing</div>
+<table>
+<tr><th class="l">Source</th><th>Language</th><th>Task (labels)</th><th>Train / Val / Test</th></tr>
+<tr><td class="l">Dreaddit</td><td>English</td><td>stress (2)</td><td>2,391 / 425 / 715</td></tr>
+<tr><td class="l">UMSAB English</td><td>English</td><td>sentiment (3)</td><td>1,833 / 322 / 870</td></tr>
+<tr><td class="l">UMSAB "hindi"</td><td>Hinglish</td><td>sentiment (3)</td><td>1,811 / 322 / 866</td></tr>
+<tr><td class="l">Hinglish YouTube</td><td>Hinglish</td><td>sentiment (3)</td><td>2,210 / 477 / 477</td></tr>
+<tr><td class="l">BRIGHTER English</td><td>English</td><td>emotion (5)</td><td>2,379 / 475 / 2,759</td></tr>
+<tr class="last"><td class="l">BRIGHTER Hindi</td><td>Hindi</td><td>emotion (6)</td><td>2,243 / 405 / 1,010</td></tr>
+</table></div>
+<p>Inspecting the files showed problems that affect how the results should be read. The UMSAB "hindi" tweets are written in Latin script, and our language identifier marks 223 of the 866 test tweets as English, so we treat this source as Hinglish. On its validation split every model scores near chance, and we therefore did not use that subset for model selection. The English BRIGHTER files contain no disgust labels, so disgust is treated as missing for English and is not counted as zero.</p>
+<div class="fig"><div class="figsvg">
+<svg viewBox="0 0 330 262" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Serif, Times New Roman, serif" font-size="9">
+<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#000"/></marker></defs>
+<g fill="#fff" stroke="#000" stroke-width="0.8">
+<rect x="10" y="4" width="310" height="34"/><rect x="10" y="52" width="310" height="26"/><rect x="10" y="92" width="310" height="52"/>
+<rect x="10" y="158" width="310" height="26"/><rect x="10" y="198" width="310" height="26"/><rect x="10" y="238" width="310" height="22"/></g>
+<g fill="#000" text-anchor="middle">
+<text x="165" y="18">Public data: Dreaddit, UMSAB (English, "hindi"), Hinglish YouTube, BRIGHTER</text><text x="165" y="31">(English, Hindi); one dataset per task, labels never merged</text>
+<text x="165" y="68">Clean text, mask identifiers, deduplicate across splits, group splits</text>
+<text x="165" y="107">Frozen hashed splits; seeds 13, 21, 42; selection on validation only</text>
+<text x="165" y="121">TF-IDF + LogReg | BiLSTM (multi-task) | MuRIL (multi-task and single-task)</text><text x="165" y="135">HingRoBERTa (sentiment) | XLM-R large (emotion)</text>
+<text x="165" y="174">Calibration on validation: temperature, emotion thresholds, abstention cutoff</text>
+<text x="165" y="214">Planned test evaluation: macro-F1, PR-AUC, ECE, paired bootstrap</text>
+<text x="165" y="252">Reliability: risk-coverage, Integrated Gradients deletion test, error analysis</text></g>
+<g stroke="#000" stroke-width="0.9" marker-end="url(#a)"><line x1="165" y1="38" x2="165" y2="51"/><line x1="165" y1="78" x2="165" y2="91"/><line x1="165" y1="144" x2="165" y2="157"/><line x1="165" y1="184" x2="165" y2="197"/><line x1="165" y1="224" x2="165" y2="237"/></g>
+</svg></div>
+<div class="cap">Fig. 1. Workflow of the study, from public data to the reliability checks.</div></div>
+
+
+<h3>B. Data Preprocessing</h3>
+<p>All text was normalized, and links, e-mail addresses, phone numbers, and user mentions were replaced by placeholders before any model saw them. We removed exact duplicates within each split. We then removed rows that repeat, or nearly repeat, a row of another split, where a near duplicate is a pair with cosine similarity of at least 0.9 on character 4 to 5-gram TF-IDF vectors. The copy in the test set was kept first, then the one in validation, then the one in training. Dreaddit validation posts were grouped by post, and the YouTube comments were split 70/15/15 by video, so that related texts do not fall on both sides of a split. Finally, the membership of every split was stored with hashes of the text, and the code stops if the data no longer matches this frozen list.</p>
+<h3>C. Models</h3>
+<p>Five main models were compared. The first is a TF-IDF baseline that feeds word and character n-grams to a logistic regression for each task. The second is a BiLSTM with 200-dimensional embeddings and 192 units per direction, trained from scratch with 3.18 million parameters. The other three are pre-trained transformers: MuRIL (238 million parameters), HingRoBERTa (278 million), and XLM-R large (560 million), which we used for emotion. For a transformer, the encoder outputs of a text are combined by mean and max pooling and passed through one dense layer. A small output layer then produces three classes for sentiment, six independent labels for emotion, or two classes for stress.</p>
+<p>MuRIL was trained in two ways. The multi-task version has one encoder with all three output layers, and each single-task version has only one. Everything else is identical, so a difference between them comes from sharing. The multi-task loss is the sum of the task losses,</p>
+<div class="eq"><div class="e">L = L<sub>sent</sub> + L<sub>emo</sub> + L<sub>stress</sub></div><div class="n">(1)</div></div>
+<p class="ni">where sentiment and stress use cross-entropy. Emotion uses a binary cross-entropy that skips missing labels,</p>
+<div class="eq"><div class="e">L<sub>emo</sub> = &Sigma;<sub>i,j</sub> m<sub>ij</sub> &ell;<sub>ij</sub> / &Sigma;<sub>i,j</sub> m<sub>ij</sub></div><div class="n">(2)</div></div>
+<p class="ni">Here &ell;<sub>ij</sub> is the loss for label <i>j</i> of text <i>i</i>, and m<sub>ij</sub> is 1 if that label was annotated and 0 otherwise.</p>
+<h3>D. Training</h3>
+<p>The models were written in PyTorch with the Hugging Face Transformers library and scikit-learn. MuRIL and HingRoBERTa were trained with AdamW, a learning rate of 3e-5 for the encoder and 5e-4 for the output layers, a batch size of 16, and at most three epochs. Inputs were cut at 64 tokens for sentiment and emotion and at 128 tokens for stress. The weights with the best validation score were kept. Each transformer setup was trained three times, with seeds 13, 21, and 42, and the scores were averaged. The two baselines were trained once, with seed 13. The 21 main runs took about one day on a four-core CPU. XLM-R large, with an encoder learning rate of 1e-5, and the recent methods in Section III-C were trained on GPUs.</p>
+<h3>E. Calibration and Explanations</h3>
+<p>After training, one temperature <i>T</i> per task was fitted on validation data so that the confidence of a model is closer to its real accuracy. For sentiment and stress, the calibrated probability for an output vector <i>z</i> is</p>
+<div class="eq"><div class="e">p = softmax(z / T)</div><div class="n">(3)</div></div>
+<p class="ni">and emotion uses a sigmoid in the same way. We also fixed a confidence cutoff on validation data, below which the model gives no answer, and applied the same cutoff to the test set. Integrated Gradients was used to score the words behind each prediction. To test these scores we used the comprehensiveness measure of ERASER [26]: the 20% of tokens with the highest scores were deleted, and the fall in probability was compared with the fall after deleting random tokens. This was done on 60 validation texts per group.</p>
+<h3>F. Evaluation Protocol</h3>
+<p>Sentiment and emotion are scored by macro-F1, which gives every class the same weight. Stress is scored by the F1 of the stress class and by PR-AUC, which measures how well the model ranks stressed posts above the others. All choices were made on validation data, and only comparisons written down in advance were run on the test set. Two systems were compared with a paired bootstrap [27]: the test set was resampled 1,000 times, the difference between the seed-averaged scores was computed each time, and the middle 95% of these differences gives the confidence interval. We call a difference significant when this interval does not include zero.</p>
+
+<h2>III. Results</h2>
+<h3>A. Baselines and Task Sharing</h3>
+<p>Table II gives the test scores of the main models. The BiLSTM does not improve on TF-IDF for any task. In the first single-seed comparison, MuRIL gained +0.123 on sentiment and +0.047 on stress F1 over TF-IDF, and both gains were significant. Its PR-AUC for stress was not higher than that of TF-IDF, so the simple model remains a strong baseline for ranking posts.</p>
+<div class="tbl"><div class="tcap">Table II. Test Results of the Main Models</div>
+<table>
+<tr><th class="l">Model</th><th>Sentiment<br>macro-F1</th><th>Emotion<br>macro-F1</th><th>Stress<br>F1</th><th>Stress<br>PR-AUC</th></tr>
+<tr><td class="l">TF-IDF</td><td>0.489</td><td>0.612</td><td>0.760</td><td>0.843</td></tr>
+<tr><td class="l">BiLSTM</td><td>0.475</td><td>0.561</td><td>0.742</td><td>0.821</td></tr>
+<tr class="sep"><td class="l">MuRIL multi</td><td>0.603 &plusmn; 0.008</td><td>0.684 &plusmn; 0.011</td><td>0.796 &plusmn; 0.014</td><td>0.852 &plusmn; 0.029</td></tr>
+<tr><td class="l">MuRIL single</td><td>0.606 &plusmn; 0.003</td><td>0.682 &plusmn; 0.002</td><td>0.798 &plusmn; 0.005</td><td>0.875 &plusmn; 0.010</td></tr>
+<tr><td class="l">HingRoBERTa</td><td>0.647 &plusmn; 0.013</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+<tr class="last"><td class="l">XLM-R large</td><td>n/a</td><td>0.769 &plusmn; 0.003</td><td>n/a</td><td>n/a</td></tr>
+</table>
+<div class="tnote">Transformers: mean &plusmn; standard deviation over three seeds. TF-IDF and BiLSTM: one seed. Multi: one encoder for all three tasks; single: one model per task.</div></div>
+<p>Sharing one encoder did not improve any task. For stress, the PR-AUC of the multi-task model was lower than that of the single-task model (difference -0.023 [-0.038, -0.008]), while the difference in F1 was not significant. Sentiment and emotion did not change significantly. The three datasets differ in platform and annotators, which may be why the tasks did not help each other. We did not test methods that reduce conflicts between task gradients [18]. A longer input of 256 tokens, with or without the head and tail truncation of Sun <i>et al.</i> [28], also gave no gain for stress on validation data.</p>
+<h3>B. Hinglish Sentiment</h3>
+<p>Table III and Fig. 2 compare MuRIL and HingRoBERTa trained with the same splits, settings, and seeds. HingRoBERTa raised Hinglish macro-F1 from 0.556 to 0.611, and the gain appears on both the tweets and the YouTube comments. The change on English was not significant. The gap between English and Hinglish fell from 0.128 to 0.093, a reduction of 27%.</p>
+<div class="tbl"><div class="tcap">Table III. Sentiment Macro-F1 on Test by Language</div>
+<table>
+<tr><th class="l">Test subset (size)</th><th>MuRIL</th><th>HingRoBERTa</th><th>Difference [95% CI]</th></tr>
+
+<tr><td class="l">English tweets (870)</td><td>0.684 &plusmn; 0.004</td><td>0.704 &plusmn; 0.009</td><td>+0.020 [-0.002, +0.044]</td></tr>
+
+<tr><td class="l">Hinglish tweets (866)</td><td>0.561 &plusmn; 0.005</td><td>0.616 &plusmn; 0.034</td><td>+0.054 [+0.028, +0.083] *</td></tr>
+
+<tr><td class="l">Hinglish YouTube (477)</td><td>0.531 &plusmn; 0.006</td><td>0.602 &plusmn; 0.014</td><td>+0.071 [+0.026, +0.114] *</td></tr>
+
+<tr class="last"><td class="l">All Hinglish (1,343)</td><td>0.556 &plusmn; 0.005</td><td>0.611 &plusmn; 0.022</td><td>+0.056 [+0.032, +0.079] *</td></tr>
+
+</table>
+<div class="tnote">An asterisk marks an interval that does not include zero.</div></div>
+<div class="fig"><img src="figures/fig_sentiment_language.png" alt="Sentiment macro-F1 by subset"><div class="cap">Fig. 2. Test macro-F1 of MuRIL and HingRoBERTa on each sentiment subset. Whiskers show one standard deviation over three seeds.</div></div>
+<p>Most of the gain comes from fewer texts being wrongly marked negative. MuRIL predicted negative for 131 positive and 127 neutral Hinglish texts, and HingRoBERTa for 97 and 80. Because HingRoBERTa was pre-trained on tweets, we searched all 52,933,356 lines of a public copy of its corpus for our test sentences. None of the 1,149 Hinglish test texts with five or more words had an exact match. Near matches were not checked. HingRoBERTa also has 17% more parameters than MuRIL and a different tokenizer, so we cannot say that the whole gain comes from the pre-training data.</p>
+<h3>C. Comparison with Recent Methods</h3>
+<p>Two recent methods were trained on our splits with the same three seeds and test rules. For Hinglish sentiment we reproduced the training recipe of Garg <i>et al.</i> [9], which fine-tunes multilingual BERT, without their lowercasing, stop-word removal, and emoji replacement. For emotion we used IndicBERT v2, the encoder of the indiDataMiner system [15]. Table IV gives the results.</p>
+<div class="tbl"><div class="tcap">Table IV. Comparison with Recent Methods on Our Splits (Macro-F1)</div>
+<table>
+<tr><th class="l">Task and language</th><th>Recent method</th><th>Our model</th><th>Difference [95% CI]</th></tr>
+<tr><td class="l" colspan="4"><i>Sentiment: 2026 mBERT recipe and HingRoBERTa</i></td></tr>
+<tr><td class="l">&nbsp;&nbsp;Hinglish</td><td>0.504</td><td>0.611</td><td>+0.108 [+0.082, +0.131] *</td></tr>
+<tr><td class="l">&nbsp;&nbsp;English</td><td>0.642</td><td>0.704</td><td>+0.062 [+0.039, +0.087] *</td></tr>
+<tr class="sep"><td class="l" colspan="4"><i>Emotion: IndicBERT v2 and XLM-R large, first run</i></td></tr>
+<tr><td class="l">&nbsp;&nbsp;English</td><td>0.676</td><td>0.718</td><td>+0.042 [+0.032, +0.053] *</td></tr>
+<tr><td class="l">&nbsp;&nbsp;Hindi</td><td>0.878</td><td>0.879</td><td>+0.001 [-0.011, +0.013]</td></tr>
+<tr class="sep"><td class="l" colspan="4"><i>Emotion: same models after equal learning-rate tuning</i></td></tr>
+<tr><td class="l">&nbsp;&nbsp;English</td><td>0.664</td><td>0.713</td><td>+0.049 [+0.039, +0.059] *</td></tr>
+<tr class="last"><td class="l">&nbsp;&nbsp;Hindi</td><td>0.858</td><td>0.878</td><td>+0.020 [+0.008, +0.032] *</td></tr>
+</table>
+<div class="tnote">An asterisk marks an interval that does not include zero.</div></div>
+<p>HingRoBERTa is ahead of the 2026 recipe in both languages, by 0.108 on Hinglish and 0.062 on English. For emotion, XLM-R large is better on English, while on Hindi the two models are level in the first run. Since the two used different learning rates, we then gave each the same search over three rates, chosen on validation data only. After this search XLM-R large was ahead in both languages, with a lead of 0.020 on Hindi. That lead exists because the rate chosen for IndicBERT v2 on validation scored lower on test than its first run, so we do not treat it as a main finding.</p>
+<p>Against published numbers, our stress model reaches an F1 of 0.798 on the official Dreaddit test set, level with the 0.7980 of logistic regression and slightly below the 0.8065 of BERT [10]. XLM-R large scores 0.718 on English and 0.879 on Hindi, above the BRIGHTER baselines of 0.708 and 0.855 [14]. The best shared-task systems reached 0.823 and 0.926. They used the full official training data, and their test files still contain duplicate copies that we removed, so the BRIGHTER scores are not directly comparable with ours.</p>
+<h3>D. Reliability of the Predictions</h3>
+<p>Letting a model decline uncertain texts improved its score on the rest. With the cutoff fixed on validation data, the stress model answered 83% of the test posts, and its macro-F1 rose from 0.783 to 0.828. HingRoBERTa answered 74% of the sentiment texts, and its macro-F1 rose from 0.647 to 0.702.</p>
+<p>Fig. 3 shows the test of the explanations. For English stress, deleting the highest-scored tokens lowered the predicted probability by 0.360, against 0.056 for random tokens. For Hinglish sentiment the extra drop over random tokens was only 0.074, so the highlighted words in a Hinglish text should not be taken as the reason for the prediction.</p>
+<div class="fig"><img src="figures/fig_faithfulness.png" alt="Deletion test"><div class="cap">Fig. 3. Fall in predicted probability after deleting the highest-scored, random, or lowest-scored tokens (20% of the tokens, 60 validation texts per group).</div></div>
+
+<h3>E. Error Analysis and Limitations</h3>
+<p>We wrote 50 short test sentences, including sarcasm, hidden sadness, mixed emotions, Hinglish, and neutral statements, and scored 42 of them by a fixed rule. MuRIL passed 23, TF-IDF passed 17, and the BiLSTM passed 17. MuRIL handled all five sentences of the Hinglish category. Sarcasm was mostly read at face value, and no model passed a neutral sentence: "I am sitting alone in my room" was marked as stress by all three. These checkpoints were retrained for this test, with MuRIL stopped after one epoch, so the result is qualitative and does not describe the runs in Table II.</p>
+<p>The results have other limits. The stress labels are judgments by crowd workers on English Reddit posts, so stress predictions for Hindi and Hinglish are not validated, and the application says so next to each one. The Hinglish data is small, and the annotator agreement of the YouTube set is not documented. Three epochs may leave the CPU-trained models under-trained. The application runs the TF-IDF, BiLSTM, and multi-task MuRIL models, so it does not yet include the best models reported here.</p>
+
+<h2>IV. Conclusion</h2>
+<p>We studied why text classifiers do worse on Hinglish than on English, using public data for sentiment, emotion, and stress and one fixed test protocol. Pre-training on Hinglish made the clearest difference. HingRoBERTa raised Hinglish sentiment macro-F1 from 0.556 to 0.611, closed 27% of the gap to English, and beat a reproduced 2026 method by 0.108. One shared model for the three tasks gave no benefit, and a separate stress model ranked posts better. XLM-R large passed the published emotion baselines in English and Hindi. Declining uncertain posts raised the stress score on the remaining ones, while word-level explanations proved weak for Hinglish. A gap of 0.093 between English and Hinglish sentiment remains, and sarcasm and neutral sentences are still misread. Future work will add HingRoBERTa, XLM-R large, and the single-task stress model to the application, collect labeled Hinglish stress data, and test spelling normalization and transliteration. The code, frozen splits, and run outputs are available at https://github.com/faizdevx/Multilingual-Mental-Health-Risk-. The repository contains no raw social media text.</p>
+
+<h2>References</h2>
+<ol class="refs"><li>A. Conneau <i>et al.</i>, "Unsupervised cross-lingual representation learning at scale," in Proc. ACL, 2020, pp. 8440-8451.</li><li>S. Khanuja <i>et al.</i>, "MuRIL: Multilingual Representations for Indian Languages," arXiv:2103.10730, 2021.</li><li>S. Doddapaneni <i>et al.</i>, "Towards leaving no Indic language behind: Building monolingual corpora, benchmark and models for Indic languages," in Proc. ACL, 2023, pp. 12402-12426.</li><li>B. Roark <i>et al.</i>, "Processing South Asian Languages Written in the Latin Script: the Dakshina Dataset," in Proc. LREC, 2020, arXiv:2007.01176.</li><li>S. Khanuja <i>et al.</i>, "GLUECoS: An evaluation benchmark for code-switched NLP," in Proc. ACL, 2020, pp. 3575-3585.</li><li>P. Patwa <i>et al.</i>, "SemEval-2020 Task 9: Overview of sentiment analysis of code-mixed tweets," in Proc. SemEval, 2020, pp. 774-790.</li><li>R. Nayak and R. Joshi, "L3Cube-HingCorpus and HingBERT: A Code Mixed Hindi-English Dataset and BERT Language Models," arXiv:2204.08398, 2022.</li><li>F. Barbieri <i>et al.</i>, "XLM-T: Multilingual language models in Twitter for sentiment analysis and beyond," in Proc. LREC, 2022, pp. 258-266.</li><li>A. Garg <i>et al.</i>, "Code-mix sentiment analysis on Hinglish tweets," in Proc. NLPIR, 2025, arXiv:2601.05091.</li><li>E. Turcan and K. McKeown, "Dreaddit: A Reddit dataset for stress analysis in social media," in Proc. LOUHI, 2019, pp. 97-107.</li><li>K. Harrigian <i>et al.</i>, "Do models of mental health based on social media data generalize?," in Findings EMNLP, 2020, pp. 3774-3788.</li><li>A. Benton <i>et al.</i>, "Ethical research protocols for social media health research," in Proc. EthNLP Workshop, 2017, pp. 94-102.</li><li>S. H. Muhammad <i>et al.</i>, "BRIGHTER: BRIdging the Gap in Human-Annotated Textual Emotion Recognition Datasets for 28 Languages," in Proc. ACL, 2025, arXiv:2502.11926.</li><li>S. H. Muhammad <i>et al.</i>, "SemEval-2025 Task 11: Bridging the Gap in Text-Based Emotion Detection," arXiv:2503.07269, 2025.</li><li>S. Kumar <i>et al.</i>, "indiDataMiner at SemEval-2025 Task 11: From text to emotion: Transformer-based models for emotions detection in Indian languages," in Proc. SemEval, 2025, pp. 2020-2027.</li><li>X. Liu <i>et al.</i>, "Multi-task deep neural networks for natural language understanding," in Proc. ACL, 2019, pp. 4487-4496.</li><li>Y. Pruksachatkun <i>et al.</i>, "Intermediate-task transfer learning with pretrained language models: When and why does it work?," in Proc. ACL, 2020, pp. 5231-5247.</li><li>T. Yu <i>et al.</i>, "Gradient Surgery for Multi-Task Learning," in Proc. NeurIPS, 2020, arXiv:2001.06782.</li><li>J. Dodge <i>et al.</i>, "Fine-Tuning Pretrained Language Models: Weight Initializations, Data Orders, and Early Stopping," arXiv:2002.06305, 2020.</li><li>C. Guo <i>et al.</i>, "On Calibration of Modern Neural Networks," in Proc. ICML, 2017, arXiv:1706.04599.</li><li>Y. Geifman and R. El-Yaniv, "Selective Classification for Deep Neural Networks," in Proc. NeurIPS, 2017, arXiv:1705.08500.</li><li>M. Sundararajan <i>et al.</i>, "Axiomatic Attribution for Deep Networks," in Proc. ICML, 2017, arXiv:1703.01365.</li><li>A. Jacovi and Y. Goldberg, "Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness?," in Proc. ACL, 2020, pp. 4198-4205.</li><li>cardiffnlp, "Tweet sentiment multilingual (UMSAB)," Hugging Face Datasets, revision 14b13ed, accessed Oct. 7, 2026. [Online]. Available: https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual</li><li>shae2977, "Hinglish YouTube comments sentiment dataset," Hugging Face Datasets, revision 84abda5, accessed Oct. 7, 2026. [Online]. Available: https://huggingface.co/datasets/shae2977/hinglish-youtube-sentiments-dataset</li><li>J. DeYoung <i>et al.</i>, "ERASER: A benchmark to evaluate rationalized NLP models," in Proc. ACL, 2020, pp. 4443-4458.</li><li>R. Dror <i>et al.</i>, "The Hitchhiker's guide to testing statistical significance in natural language processing," in Proc. ACL, 2018, pp. 1383-1392.</li><li>C. Sun <i>et al.</i>, "How to Fine-Tune BERT for Text Classification?," arXiv:1905.05583, 2019.</li></ol>
+</div>
+</body>
+</html>
