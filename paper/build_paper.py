@@ -35,36 +35,36 @@ refs = json.loads((HERE / "refs.json").read_text())
 refs["chancellor"]["authors"] = "S. Chancellor and M. De Choudhury"
 
 VENUE = {
-    "turcan": "in Proc. 10th Int. Workshop Health Text Mining Inf. Anal. (LOUHI), 2019, pp. 97-107.",
-    "barbieri": "in Proc. 13th Lang. Resour. Eval. Conf. (LREC), 2022, pp. 258-266.",
-    "conneau": "in Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL), 2020, pp. 8440-8451.",
-    "khanuja_cs": "in Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL), 2020, pp. 3575-3585.",
-    "liu": "in Proc. 57th Annu. Meeting Assoc. Comput. Linguistics (ACL), 2019, pp. 4487-4496.",
-    "pruk": "in Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL), 2020, pp. 5231-5247.",
-    "deyoung": "in Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL), 2020, pp. 4443-4458.",
-    "jacovi": "in Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL), 2020, pp. 4198-4205.",
+    "turcan": "in Proc. LOUHI, 2019, pp. 97-107.",
+    "barbieri": "in Proc. LREC, 2022, pp. 258-266.",
+    "conneau": "in Proc. ACL, 2020, pp. 8440-8451.",
+    "khanuja_cs": "in Proc. ACL, 2020, pp. 3575-3585.",
+    "liu": "in Proc. ACL, 2019, pp. 4487-4496.",
+    "pruk": "in Proc. ACL, 2020, pp. 5231-5247.",
+    "deyoung": "in Proc. ACL, 2020, pp. 4443-4458.",
+    "jacovi": "in Proc. ACL, 2020, pp. 4198-4205.",
     "desai": "in Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP), 2020, pp. 295-302.",
     "bergk": "in Proc. Joint Conf. Empirical Methods Natural Lang. Process. Comput. Natural Lang. Learn. (EMNLP-CoNLL), 2012, pp. 995-1005.",
-    "dror": "in Proc. 56th Annu. Meeting Assoc. Comput. Linguistics (ACL), 2018, pp. 1383-1392.",
-    "harrigian": "in Findings Assoc. Comput. Linguistics: EMNLP 2020, pp. 3774-3788.",
-    "benton": "in Proc. 1st ACL Workshop Ethics Natural Lang. Process., 2017, pp. 94-102.",
-    "patwa": "in Proc. 14th Workshop Semantic Eval. (SemEval), 2020, pp. 774-790.",
+    "dror": "in Proc. ACL, 2018, pp. 1383-1392.",
+    "harrigian": "in Findings EMNLP, 2020, pp. 3774-3788.",
+    "benton": "in Proc. EthNLP Workshop, 2017, pp. 94-102.",
+    "patwa": "in Proc. SemEval, 2020, pp. 774-790.",
     "muril": "arXiv:2103.10730, 2021.",
     "hingbert": "arXiv:2204.08398, 2022.",
-    "brighter": "in Proc. Annu. Meeting Assoc. Comput. Linguistics (ACL), 2025, arXiv:2502.11926.",
+    "brighter": "in Proc. ACL, 2025, arXiv:2502.11926.",
     "semeval25": "arXiv:2503.07269, 2025.",
-    "yu": "in Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 33, 2020, arXiv:2001.06782.",
+    "yu": "in Proc. NeurIPS, 2020, arXiv:2001.06782.",
     "dodge": "arXiv:2002.06305, 2020.",
     "mosbach": "in Int. Conf. Learn. Represent. (ICLR), 2021, arXiv:2006.04884.",
     "sun": "arXiv:1905.05583, 2019.",
-    "guo": "in Proc. 34th Int. Conf. Mach. Learn. (ICML), 2017, arXiv:1706.04599.",
-    "geifman": "in Adv. Neural Inf. Process. Syst. (NeurIPS), 2017, arXiv:1705.08500.",
+    "guo": "in Proc. ICML, 2017, arXiv:1706.04599.",
+    "geifman": "in Proc. NeurIPS, 2017, arXiv:1705.08500.",
     "hendrycks": "in Int. Conf. Learn. Represent. (ICLR), 2017, arXiv:1610.02136.",
-    "sundararajan": "in Proc. 34th Int. Conf. Mach. Learn. (ICML), 2017, arXiv:1703.01365.",
+    "sundararajan": "in Proc. ICML, 2017, arXiv:1703.01365.",
     "loshchilov": "in Int. Conf. Learn. Represent. (ICLR), 2019, arXiv:1711.05101.",
     "wolf": "in Proc. EMNLP: Syst. Demonstrations, 2020, arXiv:1910.03771.",
     "paszke": "in Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 32, 2019, arXiv:1912.01703.",
-    "roark": "in Proc. 12th Lang. Resour. Eval. Conf. (LREC), 2020, arXiv:2007.01176.",
+    "roark": "in Proc. LREC, 2020, arXiv:2007.01176.",
     "madhani": "arXiv:2205.03018, 2022.",
 }
 ACL_TITLES = {
@@ -86,9 +86,9 @@ ACL_TITLES = {
 EXTRA = {  # references that are not in refs.json
     "pedregosa": 'F. Pedregosa <i>et al.</i>, "Scikit-learn: Machine learning in Python," <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825-2830, 2011.',
     "ytdata": 'shae2977, "Hinglish YouTube comments sentiment dataset," Hugging Face Datasets, revision 84abda5, accessed Oct. 7, 2026. [Online]. Available: https://huggingface.co/datasets/shae2977/hinglish-youtube-sentiments-dataset',
-    "indicbert2": 'S. Doddapaneni, R. Aralikatte, G. Ramesh, S. Goyal, M. M. Khapra, A. Kunchukuttan, and P. Kumar, "Towards leaving no Indic language behind: Building monolingual corpora, benchmark and models for Indic languages," in Proc. 61st Annu. Meeting Assoc. Comput. Linguistics (ACL), 2023, pp. 12402-12426.',
-    "indidataminer": 'S. Kumar, S. Kumar, S. R. Singh, and S. Nandi, "indiDataMiner at SemEval-2025 Task 11: From text to emotion: Transformer-based models for emotions detection in Indian languages," in Proc. 19th Int. Workshop Semantic Eval. (SemEval), 2025, pp. 2020-2027.',
-    "garg2026": 'A. Garg, A. Das, A. Arya, A. Goyal, and Aditi, "Code-mix sentiment analysis on Hinglish tweets," in Proc. 9th Int. Conf. Natural Lang. Process. Inf. Retrieval (NLPIR), 2025, arXiv:2601.05091, 2026.',
+    "indicbert2": 'S. Doddapaneni <i>et al.</i>, "Towards leaving no Indic language behind: Building monolingual corpora, benchmark and models for Indic languages," in Proc. ACL, 2023, pp. 12402-12426.',
+    "indidataminer": 'S. Kumar <i>et al.</i>, "indiDataMiner at SemEval-2025 Task 11: From text to emotion: Transformer-based models for emotions detection in Indian languages," in Proc. SemEval, 2025, pp. 2020-2027.',
+    "garg2026": 'A. Garg <i>et al.</i>, "Code-mix sentiment analysis on Hinglish tweets," in Proc. NLPIR, 2025, arXiv:2601.05091.',
     "umsab": 'cardiffnlp, "Tweet sentiment multilingual (UMSAB)," Hugging Face Datasets, revision 14b13ed, accessed Oct. 7, 2026. [Online]. Available: https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual',
 }
 
@@ -110,7 +110,10 @@ def fmt_ref(k: str) -> str:
         extra += (f", Art. no. {pg}" if k == "chancellor" else f", pp. {pg}")
         return f'{r["authors"]}, "{r["title"][0].upper() + r["title"][1:]}," <i>{jn}</i>{extra}, {r["year"]}.'
     title = ACL_TITLES.get(k) or r["title"]
-    return f'{r["authors"]}, "{title}," {VENUE[k]}'
+    au = r["authors"]
+    if au.count(",") >= 2 or " et al" in au:
+        au = au.split(",")[0].replace(" et al.", "") + " <i>et al.</i>"
+    return f'{au}, "{title}," {VENUE[k]}'
 
 
 # --------------------------------------------------------------------------- data helpers

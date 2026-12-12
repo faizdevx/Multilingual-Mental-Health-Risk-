@@ -48,7 +48,7 @@ def verify(task: str, df: pd.DataFrame, splits_dir: Path) -> bool:
     f = splits_dir / f"{task}.csv"
     if not f.exists():
         return False
-    man = json.loads((splits_dir / "MANIFEST.json").read_text())
+    man = json.loads((splits_dir / "MANIFEST.json").read_text(encoding="utf-8"))
     if _file_sha256(f) != man[task]["sha256"]:
         raise SplitMismatchError(f"{f} does not match MANIFEST.json (file edited?)")
     frozen = pd.read_csv(f, keep_default_na=False)

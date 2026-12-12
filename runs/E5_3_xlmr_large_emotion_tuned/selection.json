@@ -1,0 +1,28 @@
+{
+  "grid": "E5_1_xlmr_large_emotion_grid",
+  "rule": "max seed-13 validation emotion macro-F1; ties to the lower LR",
+  "candidates": [
+    {
+      "run": "E5_1_xlmr_large_emotion_grid__encoder_lr7e-06",
+      "encoder_lr": 7e-06,
+      "val_macro_f1": 0.8092004051353645,
+      "best_epoch": 4,
+      "epochs_run": 6
+    },
+    {
+      "run": "E5_1_xlmr_large_emotion_grid__encoder_lr1e-05",
+      "encoder_lr": 1e-05,
+      "val_macro_f1": 0.8030580781959366,
+      "best_epoch": 4,
+      "epochs_run": 6
+    },
+    {
+      "run": "E5_1_xlmr_large_emotion_grid__encoder_lr2e-05",
+      "encoder_lr": 2e-05,
+      "val_macro_f1": 0.8109445626855623,
+      "best_epoch": 8,
+      "epochs_run": 8
+    }
+  ],
+  "chosen_encoder_lr": 2e-05
+}

@@ -1,0 +1,188 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "seconds": 63.9,
+      "train_loss": {
+        "emotion": 0.542782353444411,
+        "total_weighted": 0.542782353444411
+      },
+      "val_loss": {
+        "emotion": 0.3129773437976837,
+        "total_weighted": 0.3129773437976837
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.6939628324568948,
+          "weighted_f1": 0.7093112577987385,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.6939628324568948,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 2,
+      "seconds": 62.7,
+      "train_loss": {
+        "emotion": 0.32003601778126134,
+        "total_weighted": 0.32003601778126134
+      },
+      "val_loss": {
+        "emotion": 0.32006943225860596,
+        "total_weighted": 0.32006943225860596
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7261474512844157,
+          "weighted_f1": 0.7291903803452333,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7261474512844157,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 3,
+      "seconds": 63.8,
+      "train_loss": {
+        "emotion": 0.21155200534661783,
+        "total_weighted": 0.21155200534661783
+      },
+      "val_loss": {
+        "emotion": 0.29533278942108154,
+        "total_weighted": 0.29533278942108154
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7497371142397493,
+          "weighted_f1": 0.7460979345915828,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7497371142397493,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 4,
+      "seconds": 62.8,
+      "train_loss": {
+        "emotion": 0.12720156905585064,
+        "total_weighted": 0.12720156905585064
+      },
+      "val_loss": {
+        "emotion": 0.3309158682823181,
+        "total_weighted": 0.3309158682823181
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7506009507862608,
+          "weighted_f1": 0.7525174383908547,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7506009507862608,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 5,
+      "seconds": 63.0,
+      "train_loss": {
+        "emotion": 0.07617551921405405,
+        "total_weighted": 0.07617551921405405
+      },
+      "val_loss": {
+        "emotion": 0.4287969172000885,
+        "total_weighted": 0.4287969172000885
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7556724929674394,
+          "weighted_f1": 0.7552028252659728,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7556724929674394,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 6,
+      "seconds": 62.7,
+      "train_loss": {
+        "emotion": 0.04239484397388192,
+        "total_weighted": 0.04239484397388192
+      },
+      "val_loss": {
+        "emotion": 0.4806661903858185,
+        "total_weighted": 0.4806661903858185
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7505148570226913,
+          "weighted_f1": 0.7526953175610723,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7505148570226913,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 7,
+      "seconds": 62.9,
+      "train_loss": {
+        "emotion": 0.023095180844700296,
+        "total_weighted": 0.023095180844700296
+      },
+      "val_loss": {
+        "emotion": 0.5637723803520203,
+        "total_weighted": 0.5637723803520203
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.743492517672359,
+          "weighted_f1": 0.7469275145000519,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.743492517672359,
+      "resumed_within_epoch": false
+    }
+  ],
+  "class_balance": {
+    "emotion": {
+      "strategy": "BCE with pos_weight = clip(sqrt(neg/pos), 1, 5), computed per label over annotated rows only",
+      "positives": [
+        654,
+        228,
+        1730,
+        965,
+        1159,
+        968
+      ],
+      "negatives": [
+        3968,
+        2015,
+        2892,
+        3657,
+        3463,
+        3654
+      ],
+      "pos_weight": [
+        2.463,
+        2.973,
+        1.293,
+        1.947,
+        1.729,
+        1.943
+      ]
+    }
+  },
+  "best_val_mean_macro_f1": 0.7556724929674394
+}
