@@ -34,6 +34,8 @@ errb = json.loads((R / "results/error_breakdown.json").read_text())
 lid = json.loads((R / "results/tweets_hindi_langid_stratified.json").read_text())
 overlap = json.loads((R / "results/hingcorpus_overlap.json").read_text())
 probe = json.loads((R / "results/edge_case_probe.json").read_text(encoding="utf-8"))
+X = json.loads((R / "results/extra_analysis.json").read_text(encoding="utf-8"))
+bylang = json.loads((R / "metrics/by_language.json").read_text())["by_language"]
 refs = json.loads((HERE / "refs.json").read_text())
 refs["chancellor"]["authors"] = "S. Chancellor and M. De Choudhury"
 
@@ -86,12 +88,38 @@ ACL_TITLES = {
     "benton": "Ethical research protocols for social media health research",
     "patwa": "SemEval-2020 Task 9: Overview of sentiment analysis of code-mixed tweets",
 }
-EXTRA = {  # references that are not in refs.json
+EXTRA = {  # full IEEE records, checked against the ACL Anthology, PMLR, NeurIPS, Crossref and arXiv (Dec 2026)
+    'conneau': 'A. Conneau <i>et al.</i>, "Unsupervised cross-lingual representation learning at scale," in <i>Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2020, pp. 8440-8451.',
+    'muril': 'S. Khanuja <i>et al.</i>, "MuRIL: Multilingual representations for Indian languages," 2021, <i>arXiv:2103.10730</i>.',
+    'indicbert2': 'S. Doddapaneni <i>et al.</i>, "Towards leaving no Indic language behind: Building monolingual corpora, benchmark and models for Indic languages," in <i>Proc. 61st Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2023, pp. 12402-12426.',
+    'roark': 'B. Roark <i>et al.</i>, "Processing South Asian languages written in the Latin script: The Dakshina dataset," in <i>Proc. 12th Lang. Resour. Eval. Conf. (LREC)</i>, 2020, pp. 2413-2423.',
+    'khanuja_cs': 'S. Khanuja, S. Dandapat, A. Srinivasan, S. Sitaram, and M. Choudhury, "GLUECoS: An evaluation benchmark for code-switched NLP," in <i>Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2020, pp. 3575-3585.',
+    'patwa': 'P. Patwa <i>et al.</i>, "SemEval-2020 Task 9: Overview of sentiment analysis of code-mixed tweets," in <i>Proc. 14th Workshop Semantic Eval. (SemEval)</i>, 2020, pp. 774-790.',
+    'hingbert': 'R. Nayak and R. Joshi, "L3Cube-HingCorpus and HingBERT: A code mixed Hindi-English dataset and BERT language models," in <i>Proc. WILDRE-6 Workshop, LREC</i>, 2022, pp. 7-12.',
+    'barbieri': 'F. Barbieri, L. Espinosa Anke, and J. Camacho-Collados, "XLM-T: Multilingual language models in Twitter for sentiment analysis and beyond," in <i>Proc. 13th Lang. Resour. Eval. Conf. (LREC)</i>, 2022, pp. 258-266.',
+    'garg2026': 'A. Garg, A. Das, A. Arya, A. Goyal, and Aditi, "Code-mix sentiment analysis on Hinglish tweets," accepted at <i>9th Int. Conf. Natural Lang. Process. Inf. Retrieval (NLPIR)</i>, 2025, <i>arXiv:2601.05091</i>.',
+    'turcan': 'E. Turcan and K. McKeown, "Dreaddit: A Reddit dataset for stress analysis in social media," in <i>Proc. 10th Int. Workshop Health Text Mining Inf. Anal. (LOUHI)</i>, 2019, pp. 97-107.',
+    'harrigian': 'K. Harrigian, C. Aguirre, and M. Dredze, "Do models of mental health based on social media data generalize?," in <i>Findings Assoc. Comput. Linguistics: EMNLP 2020</i>, 2020, pp. 3774-3788.',
+    'brighter': 'S. H. Muhammad <i>et al.</i>, "BRIGHTER: BRIdging the gap in human-annotated textual emotion recognition datasets for 28 languages," in <i>Proc. 63rd Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2025, pp. 8895-8916.',
+    'semeval25': 'S. H. Muhammad <i>et al.</i>, "SemEval-2025 Task 11: Bridging the gap in text-based emotion detection," in <i>Proc. 19th Int. Workshop Semantic Eval. (SemEval)</i>, 2025, pp. 2558-2569.',
+    'indidataminer': 'S. Kumar, S. Kumar, S. R. Singh, and S. Nandi, "indiDataMiner at SemEval-2025 Task 11: From text to emotion: Transformer-based models for emotions detection in Indian languages," in <i>Proc. 19th Int. Workshop Semantic Eval. (SemEval)</i>, 2025, pp. 2020-2027.',
+    'liu': 'X. Liu, P. He, W. Chen, and J. Gao, "Multi-task deep neural networks for natural language understanding," in <i>Proc. 57th Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2019, pp. 4487-4496.',
+    'pruk': 'Y. Pruksachatkun <i>et al.</i>, "Intermediate-task transfer learning with pretrained language models: When and why does it work?," in <i>Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2020, pp. 5231-5247.',
+    'yu': 'T. Yu, S. Kumar, A. Gupta, S. Levine, K. Hausman, and C. Finn, "Gradient surgery for multi-task learning," in <i>Adv. Neural Inf. Process. Syst. (NeurIPS)</i>, vol. 33, 2020, pp. 5824-5836.',
+    'dodge': 'J. Dodge, G. Ilharco, R. Schwartz, A. Farhadi, H. Hajishirzi, and N. Smith, "Fine-tuning pretrained language models: Weight initializations, data orders, and early stopping," 2020, <i>arXiv:2002.06305</i>.',
+    'guo': 'C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, "On calibration of modern neural networks," in <i>Proc. 34th Int. Conf. Mach. Learn. (ICML)</i>, 2017, pp. 1321-1330.',
+    'geifman': 'Y. Geifman and R. El-Yaniv, "Selective classification for deep neural networks," in <i>Adv. Neural Inf. Process. Syst. (NeurIPS)</i>, vol. 30, 2017.',
+    'sundararajan': 'M. Sundararajan, A. Taly, and Q. Yan, "Axiomatic attribution for deep networks," in <i>Proc. 34th Int. Conf. Mach. Learn. (ICML)</i>, 2017, pp. 3319-3328.',
+    'jacovi': 'A. Jacovi and Y. Goldberg, "Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness?," in <i>Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2020, pp. 4198-4205.',
+    'deyoung': 'J. DeYoung <i>et al.</i>, "ERASER: A benchmark to evaluate rationalized NLP models," in <i>Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2020, pp. 4443-4458.',
+    'dror': 'R. Dror, G. Baumer, S. Shlomov, and R. Reichart, "The hitchhiker\'s guide to testing statistical significance in natural language processing," in <i>Proc. 56th Annu. Meeting Assoc. Comput. Linguistics (ACL)</i>, 2018, pp. 1383-1392.',
+    'bergk': 'T. Berg-Kirkpatrick, D. Burkett, and D. Klein, "An empirical investigation of statistical significance in NLP," in <i>Proc. Joint Conf. Empirical Methods Natural Lang. Process. Comput. Natural Lang. Learn. (EMNLP-CoNLL)</i>, 2012, pp. 995-1005.',
+    'sun': 'C. Sun, X. Qiu, Y. Xu, and X. Huang, "How to fine-tune BERT for text classification?," in <i>Proc. China Nat. Conf. Chin. Comput. Linguistics (CCL)</i>, 2019, pp. 194-206.',
+    'benton': 'A. Benton, G. Coppersmith, and M. Dredze, "Ethical research protocols for social media health research," in <i>Proc. 1st ACL Workshop Ethics Natural Lang. Process.</i>, 2017, pp. 94-102.',
+    'holm': 'S. Holm, "A simple sequentially rejective multiple test procedure," <i>Scand. J. Statist.</i>, vol. 6, no. 2, pp. 65-70, 1979.',
+    'patra': 'B. G. Patra, D. Das, A. Das, and R. Prasath, "Shared task on sentiment analysis in Indian languages (SAIL) tweets: An overview," in <i>Proc. Int. Conf. Mining Intell. Knowl. Explor. (MIKE)</i>, 2015, pp. 650-655.',
     "pedregosa": 'F. Pedregosa <i>et al.</i>, "Scikit-learn: Machine learning in Python," <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825-2830, 2011.',
     "ytdata": 'shae2977, "Hinglish YouTube comments sentiment dataset," Hugging Face Datasets, revision 84abda5, accessed Oct. 7, 2026. [Online]. Available: https://huggingface.co/datasets/shae2977/hinglish-youtube-sentiments-dataset',
-    "indicbert2": 'S. Doddapaneni <i>et al.</i>, "Towards leaving no Indic language behind: Building monolingual corpora, benchmark and models for Indic languages," in Proc. ACL, 2023, pp. 12402-12426.',
-    "indidataminer": 'S. Kumar <i>et al.</i>, "indiDataMiner at SemEval-2025 Task 11: From text to emotion: Transformer-based models for emotions detection in Indian languages," in Proc. SemEval, 2025, pp. 2020-2027.',
-    "garg2026": 'A. Garg <i>et al.</i>, "Code-mix sentiment analysis on Hinglish tweets," in Proc. NLPIR, 2025, arXiv:2601.05091.',
     "umsab": 'cardiffnlp, "Tweet sentiment multilingual (UMSAB)," Hugging Face Datasets, revision 14b13ed, accessed Oct. 7, 2026. [Online]. Available: https://huggingface.co/datasets/cardiffnlp/tweet_sentiment_multilingual',
 }
 
@@ -178,6 +206,32 @@ def f2(x, d=3):
     return f"{x:.{d}f}"
 
 
+# reports/results/extra_analysis.json: 10,000 paired resamples, Holm-adjusted p-values, seed+example intervals
+def xr(a, b, task, metric, scope="all"):
+    return next(r for r in X["planned"] if (r["a"], r["b"], r["task"], r["metric"], r["scope"]) == (a, b, task, metric, scope))
+
+
+def xd(*k):
+    return f"{xr(*k)['diff']:+.3f}"
+
+
+def xci(*k):
+    return "[{:+.3f}, {:+.3f}]".format(*xr(*k)["ci95"])
+
+
+def xs(*k):
+    return "[{:+.3f}, {:+.3f}]".format(*xr(*k)["ci95_seed_and_example"])
+
+
+def xp(*k):
+    return f"{xr(*k)['p_holm']:.3f}"
+
+
+def m2(*k):
+    a, sd = ms(*k).split(" &plusmn; ")
+    return f'{a}<br><span class="sd">&plusmn;{sd}</span>'
+
+
 # --------------------------------------------------------------------------- numbering (two passes)
 class Reg:
     def __init__(self, prev=None):
@@ -223,7 +277,7 @@ def roman(n):
 def render(prev):
     reg = Reg(prev)
     env = Environment(loader=FileSystemLoader(str(HERE)), autoescape=False)
-    env.globals.update(dnum=dnum, m=m, ms=ms, dlt=dlt, ci=ci, dci=dci, sig=sig, covf=covf, fth=fth, f2=f2, orig=orig, boot=boot, errb=errb, lid=lid,
+    env.globals.update(X=X, bylang=bylang, xr=xr, xd=xd, xci=xci, xs=xs, xp=xp, m2=m2, dnum=dnum, m=m, ms=ms, dlt=dlt, ci=ci, dci=dci, sig=sig, covf=covf, fth=fth, f2=f2, orig=orig, boot=boot, errb=errb, lid=lid,
                        overlap=overlap, probe=probe, cite=reg.cite, tab_def=reg.tab_def, fig_def=reg.fig_def, tref=reg.tref, fref=reg.fref, sel=sel, faith=faith, summary=summary)
     html = env.get_template(SRC).render(refs_html=lambda: "".join(f'<li>{fmt_ref(k)}</li>' for k in reg.cites))
     return html, reg
