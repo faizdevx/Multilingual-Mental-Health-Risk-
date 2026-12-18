@@ -26,11 +26,11 @@ def save_checkpoint(out_dir, model, tokenizer, meta: dict) -> None:
 
 def load_checkpoint(ckpt_dir, device="cpu"):
     d = Path(ckpt_dir)
-    meta = json.loads((d / "meta.json").read_text())
+    meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     cfg = dict(meta["config"])
     tasks = tuple(cfg.pop("tasks"))
     if meta["kind"] == "bilstm":
-        tok = WordTokenizer.from_json((d / "vocab.json").read_text())
+        tok = WordTokenizer.from_json((d / "vocab.json").read_text(encoding="utf-8"))
         model = MultiTaskBiLSTM(tasks=tasks, **cfg)
     else:
         from transformers import AutoConfig, AutoModel

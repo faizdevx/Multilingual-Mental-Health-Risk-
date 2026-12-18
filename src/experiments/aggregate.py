@@ -29,7 +29,7 @@ def _rows(exp, seed, split, task, scope, m):
 def collect(runs_dir: Path) -> pd.DataFrame:
     rows = []
     for f in sorted(Path(runs_dir).glob("*/seed_*/metrics.json")):
-        m = json.loads(f.read_text())
+        m = json.loads(f.read_text(encoding="utf-8"))
         for split in ("val", "test"):
             for task, tm in (m.get(split) or {}).items():
                 rows += _rows(m["experiment"], m["seed"], split, task, "all", tm)
@@ -85,7 +85,7 @@ def _load(runs_dir: Path, exp: str, split: str, task: str, scope: str | None):
         if scope:
             kind, _, val = scope.partition(":")
             d = d[d[kind] == val]
-        thr = json.loads((sd / "metrics.json").read_text())["calibration"]["emotion_thresholds"]
+        thr = json.loads((sd / "metrics.json").read_text(encoding="utf-8"))["calibration"]["emotion_thresholds"]
         out.append((int(sd.name.split("_")[1]), d.sort_values("text_id").reset_index(drop=True), thr))
     return out
 

@@ -106,6 +106,36 @@
 | E4_4_xlmr_large_emotion | val | emotion | brier | 0.070 | 0.001 | 3 |
 | E4_4_xlmr_large_emotion | val | emotion | ece | 0.006 | 0.003 | 3 |
 | E4_4_xlmr_large_emotion | val | emotion | macro_f1 | 0.804 | 0.002 | 3 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr1e-05 | val | emotion | brier | 0.068 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr1e-05 | val | emotion | ece | 0.007 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr1e-05 | val | emotion | macro_f1 | 0.803 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr2e-05 | val | emotion | brier | 0.068 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr2e-05 | val | emotion | ece | 0.012 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr2e-05 | val | emotion | macro_f1 | 0.811 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr7e-06 | val | emotion | brier | 0.070 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr7e-06 | val | emotion | ece | 0.007 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr7e-06 | val | emotion | macro_f1 | 0.809 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr2e-05 | val | emotion | brier | 0.091 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr2e-05 | val | emotion | ece | 0.007 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr2e-05 | val | emotion | macro_f1 | 0.765 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr3e-05 | val | emotion | brier | 0.080 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr3e-05 | val | emotion | ece | 0.017 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr3e-05 | val | emotion | macro_f1 | 0.765 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr5e-05 | val | emotion | brier | 0.085 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr5e-05 | val | emotion | ece | 0.011 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr5e-05 | val | emotion | macro_f1 | 0.769 | n/a | 1 |
+| E5_3_xlmr_large_emotion_tuned | test | emotion | brier | 0.087 | 0.002 | 3 |
+| E5_3_xlmr_large_emotion_tuned | test | emotion | ece | 0.017 | 0.003 | 3 |
+| E5_3_xlmr_large_emotion_tuned | test | emotion | macro_f1 | 0.768 | 0.004 | 3 |
+| E5_3_xlmr_large_emotion_tuned | val | emotion | brier | 0.069 | 0.001 | 3 |
+| E5_3_xlmr_large_emotion_tuned | val | emotion | ece | 0.012 | 0.002 | 3 |
+| E5_3_xlmr_large_emotion_tuned | val | emotion | macro_f1 | 0.808 | 0.004 | 3 |
+| E5_4_indicbertv2_emotion_tuned | test | emotion | brier | 0.102 | 0.004 | 3 |
+| E5_4_indicbertv2_emotion_tuned | test | emotion | ece | 0.018 | 0.004 | 3 |
+| E5_4_indicbertv2_emotion_tuned | test | emotion | macro_f1 | 0.731 | 0.004 | 3 |
+| E5_4_indicbertv2_emotion_tuned | val | emotion | brier | 0.081 | 0.004 | 3 |
+| E5_4_indicbertv2_emotion_tuned | val | emotion | ece | 0.011 | 0.004 | 3 |
+| E5_4_indicbertv2_emotion_tuned | val | emotion | macro_f1 | 0.769 | 0.002 | 3 |
 
 ## Per-language / per-source macro-F1 (test where available)
 
@@ -205,6 +235,46 @@
 | E4_4_xlmr_large_emotion | val | emotion | language:hi-Deva | 0.854 | 0.004 | 3 |
 | E4_4_xlmr_large_emotion | val | emotion | source:brighter-eng | 0.765 | 0.002 | 3 |
 | E4_4_xlmr_large_emotion | val | emotion | source:brighter-hin | 0.854 | 0.004 | 3 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr1e-05 | val | emotion | language:en-Latn | 0.753 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr1e-05 | val | emotion | language:hi-Deva | 0.855 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr1e-05 | val | emotion | source:brighter-eng | 0.753 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr1e-05 | val | emotion | source:brighter-hin | 0.855 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr2e-05 | val | emotion | language:en-Latn | 0.741 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr2e-05 | val | emotion | language:hi-Deva | 0.884 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr2e-05 | val | emotion | source:brighter-eng | 0.741 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr2e-05 | val | emotion | source:brighter-hin | 0.884 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr7e-06 | val | emotion | language:en-Latn | 0.756 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr7e-06 | val | emotion | language:hi-Deva | 0.861 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr7e-06 | val | emotion | source:brighter-eng | 0.756 | n/a | 1 |
+| E5_1_xlmr_large_emotion_grid__encoder_lr7e-06 | val | emotion | source:brighter-hin | 0.861 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr2e-05 | val | emotion | language:en-Latn | 0.689 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr2e-05 | val | emotion | language:hi-Deva | 0.858 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr2e-05 | val | emotion | source:brighter-eng | 0.689 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr2e-05 | val | emotion | source:brighter-hin | 0.858 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr3e-05 | val | emotion | language:en-Latn | 0.696 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr3e-05 | val | emotion | language:hi-Deva | 0.847 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr3e-05 | val | emotion | source:brighter-eng | 0.696 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr3e-05 | val | emotion | source:brighter-hin | 0.847 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr5e-05 | val | emotion | language:en-Latn | 0.695 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr5e-05 | val | emotion | language:hi-Deva | 0.851 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr5e-05 | val | emotion | source:brighter-eng | 0.695 | n/a | 1 |
+| E5_2_indicbertv2_emotion_grid__encoder_lr5e-05 | val | emotion | source:brighter-hin | 0.851 | n/a | 1 |
+| E5_3_xlmr_large_emotion_tuned | test | emotion | language:en-Latn | 0.713 | 0.003 | 3 |
+| E5_3_xlmr_large_emotion_tuned | test | emotion | language:hi-Deva | 0.878 | 0.009 | 3 |
+| E5_3_xlmr_large_emotion_tuned | test | emotion | source:brighter-eng | 0.713 | 0.003 | 3 |
+| E5_3_xlmr_large_emotion_tuned | test | emotion | source:brighter-hin | 0.878 | 0.009 | 3 |
+| E5_3_xlmr_large_emotion_tuned | val | emotion | language:en-Latn | 0.747 | 0.005 | 3 |
+| E5_3_xlmr_large_emotion_tuned | val | emotion | language:hi-Deva | 0.867 | 0.015 | 3 |
+| E5_3_xlmr_large_emotion_tuned | val | emotion | source:brighter-eng | 0.747 | 0.005 | 3 |
+| E5_3_xlmr_large_emotion_tuned | val | emotion | source:brighter-hin | 0.867 | 0.015 | 3 |
+| E5_4_indicbertv2_emotion_tuned | test | emotion | language:en-Latn | 0.664 | 0.006 | 3 |
+| E5_4_indicbertv2_emotion_tuned | test | emotion | language:hi-Deva | 0.858 | 0.005 | 3 |
+| E5_4_indicbertv2_emotion_tuned | test | emotion | source:brighter-eng | 0.664 | 0.006 | 3 |
+| E5_4_indicbertv2_emotion_tuned | test | emotion | source:brighter-hin | 0.858 | 0.005 | 3 |
+| E5_4_indicbertv2_emotion_tuned | val | emotion | language:en-Latn | 0.692 | 0.003 | 3 |
+| E5_4_indicbertv2_emotion_tuned | val | emotion | language:hi-Deva | 0.854 | 0.005 | 3 |
+| E5_4_indicbertv2_emotion_tuned | val | emotion | source:brighter-eng | 0.692 | 0.003 | 3 |
+| E5_4_indicbertv2_emotion_tuned | val | emotion | source:brighter-hin | 0.854 | 0.005 | 3 |
 
 ## Paired bootstrap comparisons (B - A; 1,000 resamples of examples; seed-averaged metric)
 
@@ -255,3 +325,12 @@
 | E4.4 | test | emotion | macro_f1 | all | E4_1_indicbertv2_single_emotion | E4_4_xlmr_large_emotion | 0.744 | 0.769 | +0.024 | [+0.016, +0.033] | yes |
 | E4.4 | test | emotion | macro_f1 | language:en-Latn | E4_1_indicbertv2_single_emotion | E4_4_xlmr_large_emotion | 0.676 | 0.718 | +0.042 | [+0.032, +0.053] | yes |
 | E4.4 | test | emotion | macro_f1 | language:hi-Deva | E4_1_indicbertv2_single_emotion | E4_4_xlmr_large_emotion | 0.878 | 0.879 | +0.001 | [-0.011, +0.013] | no |
+| E5 | test | emotion | macro_f1 | all | E5_4_indicbertv2_emotion_tuned | E5_3_xlmr_large_emotion_tuned | 0.731 | 0.768 | +0.037 | [+0.029, +0.046] | yes |
+| E5 | test | emotion | macro_f1 | language:en-Latn | E5_4_indicbertv2_emotion_tuned | E5_3_xlmr_large_emotion_tuned | 0.664 | 0.713 | +0.049 | [+0.039, +0.059] | yes |
+| E5 | test | emotion | macro_f1 | language:hi-Deva | E5_4_indicbertv2_emotion_tuned | E5_3_xlmr_large_emotion_tuned | 0.858 | 0.878 | +0.020 | [+0.008, +0.032] | yes |
+| E5 | test | emotion | macro_f1 | all | E4_4_xlmr_large_emotion | E5_3_xlmr_large_emotion_tuned | 0.769 | 0.768 | -0.001 | [-0.007, +0.005] | no |
+| E5 | test | emotion | macro_f1 | language:en-Latn | E4_4_xlmr_large_emotion | E5_3_xlmr_large_emotion_tuned | 0.718 | 0.713 | -0.006 | [-0.013, +0.002] | no |
+| E5 | test | emotion | macro_f1 | language:hi-Deva | E4_4_xlmr_large_emotion | E5_3_xlmr_large_emotion_tuned | 0.879 | 0.878 | -0.000 | [-0.010, +0.009] | no |
+| E5 | test | emotion | macro_f1 | all | E4_1_indicbertv2_single_emotion | E5_4_indicbertv2_emotion_tuned | 0.744 | 0.731 | -0.013 | [-0.019, -0.007] | yes |
+| E5 | test | emotion | macro_f1 | language:en-Latn | E4_1_indicbertv2_single_emotion | E5_4_indicbertv2_emotion_tuned | 0.676 | 0.664 | -0.012 | [-0.018, -0.005] | yes |
+| E5 | test | emotion | macro_f1 | language:hi-Deva | E4_1_indicbertv2_single_emotion | E5_4_indicbertv2_emotion_tuned | 0.878 | 0.858 | -0.020 | [-0.029, -0.011] | yes |

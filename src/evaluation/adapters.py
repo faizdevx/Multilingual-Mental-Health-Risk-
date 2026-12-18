@@ -32,7 +32,7 @@ class Adapter:
 
     def calibration(self) -> dict:
         p = self.ckpt_dir / "calibration.json"
-        return json.loads(p.read_text()) if p.exists() else {}
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
     @property
     def ckpt_dir(self) -> Path:
