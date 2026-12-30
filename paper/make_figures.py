@@ -58,4 +58,41 @@ for i, (key, lab, col, hatch) in enumerate((("mean_drop_top_k", "top-k deleted",
 ax.axhline(0, color="black", linewidth=0.5); ax.set_xticks(x); ax.set_xticklabels([l for _, l in names], fontsize=7)
 ax.set_ylabel("Drop in predicted-class\nprobability"); ax.legend(frameon=False, fontsize=6.5)
 fig.tight_layout(pad=0.4); fig.savefig(OUT / "fig_faithfulness.png"); plt.close(fig)
+
+# Vector figures for the short paper (confusion matrices; calibration and deletion test)
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif"], "font.size": 8, "svg.fonttype": "path", "axes.linewidth": 0.6})
+E = json.load(open(ROOT / "reports/results/extra_analysis.json"))
+fig, axes = plt.subplots(1, 3, figsize=(3.5, 1.62), gridspec_kw={"width_ratios": [3, 3, 2.6]})
+short = {"negative": "Neg", "neutral": "Neu", "positive": "Pos", "non_stress": "No", "stress": "Yes"}
+for ax, (k, title) in zip(axes, (("muril_hi", "(a) MuRIL,\nHinglish"), ("hing_hi", "(b) HingRoBERTa,\nHinglish"), ("stress_single", "(c) Stress,\nEnglish"))):
+    c = E["confusion"][k]; R = np.array(c["row_percent"]); labs = [short[l] for l in c["labels"]]
+    ax.imshow(R, cmap="Greys", vmin=0, vmax=100)
+    for i in range(len(R)):
+        for j in range(len(R)):
+            ax.text(j, i, f"{R[i, j]:.0f}", ha="center", va="center", fontsize=8, color="white" if R[i, j] > 55 else "black")
+    ax.set_xticks(range(len(R))); ax.set_xticklabels(labs); ax.set_yticks(range(len(R))); ax.set_yticklabels(labs)
+    ax.tick_params(length=0, pad=1.5); ax.set_title(title, fontsize=8, pad=3); ax.set_xlabel("Predicted", labelpad=1)
+axes[0].set_ylabel("True", labelpad=1)
+fig.tight_layout(pad=0.2, w_pad=0.5); fig.savefig(OUT / "fig_confusion.svg"); plt.close(fig)
+
+import pandas as pd
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(3.5, 1.75), gridspec_kw={"width_ratios": [1, 1.25]})
+edges = np.linspace(0, 1, 6); before, after, ys = [], [], []
+for s in (13, 21, 42):
+    d = pd.read_csv(ROOT / f"runs/C_ST_risk_head128/seed_{s}/predictions_test_risk.csv")
+    T = json.load(open(ROOT / f"runs/C_ST_risk_head128/seed_{s}/metrics.json"))["calibration"]["temperature"]["risk"]
+    p = d.p_stress.clip(1e-6, 1 - 1e-6).to_numpy(); after.append(p); ys.append(d.y.to_numpy())
+    before.append(1 / (1 + np.exp(-T * np.log(p / (1 - p)))))  # undo the temperature
+y = np.concatenate(ys)
+for v, lab, mk, ls in ((np.concatenate(before), "Before", "s", ":"), (np.concatenate(after), "After", "o", "-")):
+    b = np.clip(np.digitize(v, edges) - 1, 0, 4); on = [i for i in range(5) if (b == i).any()]
+    a1.plot([v[b == i].mean() for i in on], [y[b == i].mean() for i in on], marker=mk, ms=3, lw=0.9, ls=ls, color="black", markerfacecolor="white" if mk == "s" else "black", label=lab)
+a1.plot([0, 1], [0, 1], color="0.6", lw=0.6); a1.set_xlim(0, 1); a1.set_ylim(0, 1); a1.set_xlabel("Predicted probability"); a1.set_ylabel("Share labeled stress")
+a1.legend(frameon=False, fontsize=7.5, loc="upper left", handlelength=1.6); a1.set_title("(a) Stress calibration", fontsize=8, pad=3)
+x = np.arange(3); w = 0.36
+for i, (key, lab, col, hatch) in enumerate((("mean_drop_top_k", "Top tokens", "0.25", ""), ("mean_drop_random_k", "Random", "0.85", "///"))):
+    a2.bar(x + (i - 0.5) * w, [f[k][key] for k, _ in names], w, color=col, edgecolor="black", linewidth=0.5, hatch=hatch, label=lab)
+a2.set_xticks(x); a2.set_xticklabels(["En\nstress", "En\nsent.", "Hinglish\nsent."]); a2.set_ylabel("Fall in probability"); a2.legend(frameon=False, fontsize=7.5)
+a2.set_title("(b) Deletion test", fontsize=8, pad=3)
+fig.tight_layout(pad=0.2, w_pad=0.6); fig.savefig(OUT / "fig_reliability.svg"); plt.close(fig)
 print("figures written:", sorted(p.name for p in OUT.glob("*.png")))

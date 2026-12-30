@@ -2,6 +2,16 @@
 
 A multi-task NLP **research / screening** system. For a piece of text it returns **sentiment**, **emotion**, a **stress-related distress-language signal** (with a calibrated model probability), **language + script**, and token-level **model attribution** - from three model families (TF-IDF + LogReg baseline, multi-task BiLSTM, multi-task MuRIL transformer) behind a FastAPI service and a research-dashboard UI.
 
+**Live demo: https://faizdevx.github.io/Multilingual-Mental-Health-Risk-/**: all three models run in the browser (no server; text never leaves the page).
+
+<details><summary>How the browser demo is built and checked</summary>
+
+* `scripts/recalibrate_served.py` re-fits calibration on the validation split for the checkpoints in `checkpoints/` and measures their test metrics. The BiLSTM and MuRIL checkpoints there were retrained after `reports/metrics` was generated, so the demo shows these measured numbers (MuRIL test macro-F1: sentiment 0.559, emotion 0.595, stress 0.726), not the older table below.
+* `scripts/export_web.py web/models` exports TF-IDF + LR and language ID as JSON + float32 weights (scored in JS), the BiLSTM as ONNX, and MuRIL as ONNX with weight-only int8 weights (230 MB, hosted at `huggingface.co/Faizdevx/multilingual-mental-health-analyzer-onnx`).
+* `scripts/check_web_export.py` compares exported vs original models on the full test sets (BiLSTM identical; MuRIL F1 within 0.003, 95-99% identical predictions). `web/test/parity.mjs` checks the JS cleaning, tokenizers, TF-IDF and language ID against Python on 6,708 test texts (exact match).
+* The site (`web/` + `web/models/` + the PDFs) is published on the `gh-pages` branch.
+</details>
+
 > **This tool is an NLP research and screening system. It is not a medical diagnostic tool and should not be used to make clinical decisions.**
 > It does not diagnose depression, anxiety, PTSD or any disorder, cannot tell whether a person has a mental illness, and makes no claim of clinical validity for suicide risk. Model probabilities are statistical model outputs, **not clinical probabilities**.
 

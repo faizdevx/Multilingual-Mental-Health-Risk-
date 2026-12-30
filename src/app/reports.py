@@ -12,7 +12,7 @@ from src.config import CKPT_DIR, EVALUATED_LANGUAGES, LANGUAGE_NAMES, METRICS_DI
 
 def _json(path: Path):
     try:
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 

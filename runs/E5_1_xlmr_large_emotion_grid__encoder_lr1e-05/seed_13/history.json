@@ -1,0 +1,166 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "seconds": 112.8,
+      "train_loss": {
+        "emotion": 0.6054801686869613,
+        "total_weighted": 0.6054801686869613
+      },
+      "val_loss": {
+        "emotion": 0.2908408045768738,
+        "total_weighted": 0.2908408045768738
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.732044287442632,
+          "weighted_f1": 0.7476184819763096,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.732044287442632,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 2,
+      "seconds": 113.5,
+      "train_loss": {
+        "emotion": 0.3322782559938526,
+        "total_weighted": 0.3322782559938526
+      },
+      "val_loss": {
+        "emotion": 0.27510082721710205,
+        "total_weighted": 0.27510082721710205
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7597473658561492,
+          "weighted_f1": 0.7578809068699276,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7597473658561492,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 3,
+      "seconds": 114.1,
+      "train_loss": {
+        "emotion": 0.24982297290253566,
+        "total_weighted": 0.24982297290253566
+      },
+      "val_loss": {
+        "emotion": 0.2828057110309601,
+        "total_weighted": 0.2828057110309601
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7727766513965236,
+          "weighted_f1": 0.7768416181601964,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7727766513965236,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 4,
+      "seconds": 114.1,
+      "train_loss": {
+        "emotion": 0.20304665645187112,
+        "total_weighted": 0.20304665645187112
+      },
+      "val_loss": {
+        "emotion": 0.23953396081924438,
+        "total_weighted": 0.23953396081924438
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7940868870450083,
+          "weighted_f1": 0.7960040092951088,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7940868870450083,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 5,
+      "seconds": 113.7,
+      "train_loss": {
+        "emotion": 0.15271365762479064,
+        "total_weighted": 0.15271365762479064
+      },
+      "val_loss": {
+        "emotion": 0.27187293767929077,
+        "total_weighted": 0.27187293767929077
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7929756487661203,
+          "weighted_f1": 0.7919618822092832,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7929756487661203,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 6,
+      "seconds": 113.6,
+      "train_loss": {
+        "emotion": 0.11329211980388156,
+        "total_weighted": 0.11329211980388156
+      },
+      "val_loss": {
+        "emotion": 0.2985248863697052,
+        "total_weighted": 0.2985248863697052
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7929497410251023,
+          "weighted_f1": 0.7926444953665513,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7929497410251023,
+      "resumed_within_epoch": false
+    }
+  ],
+  "class_balance": {
+    "emotion": {
+      "strategy": "BCE with pos_weight = clip(sqrt(neg/pos), 1, 5), computed per label over annotated rows only",
+      "positives": [
+        654,
+        228,
+        1730,
+        965,
+        1159,
+        968
+      ],
+      "negatives": [
+        3968,
+        2015,
+        2892,
+        3657,
+        3463,
+        3654
+      ],
+      "pos_weight": [
+        2.463,
+        2.973,
+        1.293,
+        1.947,
+        1.729,
+        1.943
+      ]
+    }
+  },
+  "best_val_mean_macro_f1": 0.7940868870450083
+}

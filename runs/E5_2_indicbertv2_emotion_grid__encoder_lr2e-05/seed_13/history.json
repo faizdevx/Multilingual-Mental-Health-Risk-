@@ -1,0 +1,122 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "seconds": 66.1,
+      "train_loss": {
+        "emotion": 0.5601673278262841,
+        "total_weighted": 0.5601673278262841
+      },
+      "val_loss": {
+        "emotion": 0.2935362458229065,
+        "total_weighted": 0.2935362458229065
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7083694732477038,
+          "weighted_f1": 0.716323822603228,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7083694732477038,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 2,
+      "seconds": 63.5,
+      "train_loss": {
+        "emotion": 0.32942762082399923,
+        "total_weighted": 0.32942762082399923
+      },
+      "val_loss": {
+        "emotion": 0.29606515169143677,
+        "total_weighted": 0.29606515169143677
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.745977527743615,
+          "weighted_f1": 0.7466091324756869,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.745977527743615,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 3,
+      "seconds": 63.1,
+      "train_loss": {
+        "emotion": 0.2382474269174694,
+        "total_weighted": 0.2382474269174694
+      },
+      "val_loss": {
+        "emotion": 0.29233571887016296,
+        "total_weighted": 0.29233571887016296
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7457808257867812,
+          "weighted_f1": 0.7486019397765518,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7457808257867812,
+      "resumed_within_epoch": false
+    },
+    {
+      "epoch": 4,
+      "seconds": 63.5,
+      "train_loss": {
+        "emotion": 0.1691721035437582,
+        "total_weighted": 0.1691721035437582
+      },
+      "val_loss": {
+        "emotion": 0.30357852578163147,
+        "total_weighted": 0.30357852578163147
+      },
+      "val": {
+        "emotion": {
+          "accuracy": null,
+          "macro_f1": 0.7413126450786435,
+          "weighted_f1": 0.7479848155805174,
+          "pr_auc": null
+        }
+      },
+      "val_mean_macro_f1": 0.7413126450786435,
+      "resumed_within_epoch": false
+    }
+  ],
+  "class_balance": {
+    "emotion": {
+      "strategy": "BCE with pos_weight = clip(sqrt(neg/pos), 1, 5), computed per label over annotated rows only",
+      "positives": [
+        654,
+        228,
+        1730,
+        965,
+        1159,
+        968
+      ],
+      "negatives": [
+        3968,
+        2015,
+        2892,
+        3657,
+        3463,
+        3654
+      ],
+      "pos_weight": [
+        2.463,
+        2.973,
+        1.293,
+        1.947,
+        1.729,
+        1.943
+      ]
+    }
+  },
+  "best_val_mean_macro_f1": 0.745977527743615
+}
