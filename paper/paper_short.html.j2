@@ -10,6 +10,10 @@ body { margin: 0; }
 .title { text-align: center; font-size: 24pt; line-height: 1.08; font-weight: normal; margin: 0 0 8pt 0; }
 .authors { text-align: center; font-size: 11pt; margin-bottom: 2pt; }
 .affil { text-align: center; font-size: 10pt; line-height: 1.15; margin-bottom: 12pt; }
+.authgrid { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 7pt; margin: 2pt 0 12pt 0; }
+.au { width: 33.3%; text-align: center; font-size: 9pt; line-height: 1.18; }
+.an { font-size: 11pt; margin-bottom: 1pt; }
+.em { font-size: 9pt; }
 .head { column-span: all; }
 .paper { column-count: 2; column-gap: 0.25in; text-align: justify; hyphens: auto; line-height: 1.13; orphans: 2; widows: 2; }
 .abstract { font-size: 9pt; font-weight: bold; margin-bottom: 6pt; }
@@ -62,8 +66,7 @@ sub, sup { line-height: 0; font-size: 70%; }
 {% set HI='language:hi-Latn' %}{% set EN='language:en-Latn' %}{% set HD='language:hi-Deva' %}{% set g0 = m(STS,'sentiment','macro_f1',EN)|float - m(STS,'sentiment','macro_f1',HI)|float %}{% set g1 = m(HING,'sentiment','macro_f1',EN)|float - m(HING,'sentiment','macro_f1',HI)|float %}{% set cut = '%.0f' % (100*(1-g1/g0)) %}{% set cm = errb.C_ST_sentiment_muril.confusion_seed_avg_hiLatn %}{% set ch = errb.C_ST_sentiment_hingroberta.confusion_seed_avg_hiLatn %}
 <div class="head">
 <div class="title">Narrowing the English-Hinglish Gap in Sentiment Classification: A Multi-Seed Study of Pre-training Data and Multi-Task Sharing</div>
-<div class="authors">Faisal Arif Ansari, Paras Tiwari, Prateek Shukla, and Lakshya Misra</div>
-<div class="affil"><i>KIET Group of Institutions</i><br>Ghaziabad, India<br>faisalariflko@gmail.com</div>
+<div class="authgrid"><div class="au"><div class="an">Faisal Arif Ansari</div><i>Computer Science and Engineering<br>(Artificial Intelligence)</i><br><i>Krishna Institute of Engineering &amp; Technology (KIET)</i><br>Delhi-NCR, Ghaziabad,<br>Uttar Pradesh, India<br><span class="em">faisalariflko@gmail.com</span></div><div class="au"><div class="an">Paras Tiwari</div><i>Computer Science and Engineering<br>(Artificial Intelligence)</i><br><i>Krishna Institute of Engineering &amp; Technology (KIET)</i><br>Delhi-NCR, Ghaziabad,<br>Uttar Pradesh, India</div><div class="au"><div class="an">Prateek Shukla</div><i>Computer Science and Engineering<br>(Artificial Intelligence)</i><br><i>Krishna Institute of Engineering &amp; Technology (KIET)</i><br>Delhi-NCR, Ghaziabad,<br>Uttar Pradesh, India</div><div class="au"><div class="an">Lakshya Misra</div><i>Computer Science and Engineering<br>(Artificial Intelligence)</i><br><i>Krishna Institute of Engineering &amp; Technology (KIET)</i><br>Delhi-NCR, Ghaziabad,<br>Uttar Pradesh, India</div><div class="au"><div class="an">Suman Saha</div><i>Artificial Intelligence and Machine Learning</i><br><i>Krishna Institute of Engineering &amp; Technology (KIET)</i><br>Delhi-NCR, Ghaziabad,<br>Uttar Pradesh, India<br><span class="em">sumansaha0178@gmail.com</span></div></div>
 </div>
 <div class="paper">
 
